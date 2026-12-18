@@ -148,3 +148,22 @@ Each entry: the problem, options rejected and why, what was tested, what shipped
 **Design.** Profit and loss uses status success and error on purpose (a result, like Candlestick), with position above or below zero carrying the same meaning. Dashed always means not measured.
 
 **Ship.** Committed on branch `chart-gaps`. Not merged, pushed or deployed. Before publishing: the case study counter says 58 components (now 65), and the Figma builder needs `da` (dash) support when these sets are synced.
+
+## 2026-11-20 · Brand and Advertising module, Phase 1: plan and eight directions (exploration only)
+
+**Define.** One brand pack (logo, one to three seed colors, an optional display face, copy strings) should rebrand the docs, components, charts, dashboards and an ad campaign. Phase 1 had to prove that on a side page and show eight campaign directions to pick from, each as a feed ad, a square and a docs page header, in NorthStar and in one invented second brand. Six defaults shown on 2026-11-20 were not changed, so they are in force (listed in `explorations/brand-directions/plan.html`).
+
+**Build.** `explorations/brand-directions/` only; nothing in the published site, the shipped tokens or Figma changed. `brand.js` is the pack format and a generator: it works in OKLCH, re-values existing semantic tokens per theme, moves a seed's lightness until its pair holds WCAG 2.2 AA and logs each move. `directions.js` renders the eight directions from live parts (tiles and charts from `js/dashboards.js`, components from `css/components.css`, the logo slot), so no artboard is a screenshot. Easting is the invented demo pack: vermilion, survey green and ochre seeds, Besley as the display face, the map triangulation symbol as the mark. Directions: Assembly, Seam, One tile, Fan deck, Line map, Spec plate, Broadsheet, Small.
+
+**Rejected.**
+- Dashboard JPGs in the ads: they cannot follow a brand pack.
+- New color tokens for brand: a pack re-values the existing roles, so names, tiers and the Figma mapping hold.
+- Regenerating NorthStar from seeds: the shipped set is hand-tuned and stays the reference pack.
+- A web reference for the showpiece: every direction takes its references from outside web design, named on the page and not shown.
+- The three-direction stop for the Easting identity: it is a prop for the swap, not a deliverable.
+
+**Test.** Measured on the live page: 14 contrast pairs per brand and theme. Easting passes 14 of 14 in Dark and Light after the generator moved 3 and 4 seeds. Shipped NorthStar passes 14 of 14 in Light and 13 of 14 in Dark: `interactive-primary` on `background-primary` is 2.95:1 against a 3:1 target (reported, not changed). No script errors; no horizontal scroll at 375, 768 or 1440; the brand and theme switches work from the keyboard with a visible focus ring. `node tools/check-all.mjs` was not run: no shipped file changed.
+
+**Design.** Found while building: themes hang off `:root`, so a second theme on part of a page needs every token written onto it (the scope helper does this); the tile sheen is heavy on pale tiles, so light packs set it to 5 percent; Besley draws its tabular zero light, so display numerals do not ask for tabular figures. Proposed tokens waiting for a yes: `--ns-font-display`, `--ns-type-display-weight`, `--ns-type-display-tracking`.
+
+**Ship.** Not committed, pushed or deployed. Lives in the `brand-module` worktree. Waiting on the direction pick.

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-brand="northstar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Brand directions | NorthStar DS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&family=Besley:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/components.css">
+<link rel="stylesheet" href="../../css/dashboards.css">
+<link rel="stylesheet" href="directions.css">
+</head>
+<body class="x-page">
+<a class="x-skip" href="#directions">Skip to the directions</a>
+
+<header class="x-bar">
+  <div class="x-bar__id"><span id="x-lockup"></span><span class="x-bar__what">Brand and Advertising module <b>Phase 1: directions</b></span></div>
+  <div class="x-bar__ctl">
+    <div class="ns-segmented" role="radiogroup" aria-label="Brand pack" id="x-brand">
+      <button type="button" role="radio" aria-checked="true" tabindex="0" data-v="northstar">NorthStar</button>
+      <button type="button" role="radio" aria-checked="false" tabindex="-1" data-v="easting">Easting</button>
+    </div>
+    <div class="ns-segmented" role="radiogroup" aria-label="Theme" id="x-theme">
+      <button type="button" role="radio" aria-checked="true" tabindex="0" data-v="dark">Dark</button>
+      <button type="button" role="radio" aria-checked="false" tabindex="-1" data-v="light">Light</button>
+    </div>
+    <a class="ns-link" href="plan.html">Plan</a>
+  </div>
+</header>
+
+<main>
+  <section class="x-intro" aria-labelledby="x-h1">
+    <div>
+      <p class="x-over">Pick one</p>
+      <h1 id="x-h1">Eight directions for the NorthStar campaign</h1>
+      <p class="x-lede">Each direction shows the same three pieces: a 1200 by 627 feed ad, a 1080 square and a docs page header. Nothing here is a screenshot. Every tile, chart and control is the live system reading its tokens, so the brand switch above repaints all of it.</p>
+    </div>
+    <aside class="x-pack" aria-live="polite" id="x-pack"></aside>
+  </section>
+
+  <nav class="x-toc" aria-label="Directions" id="x-toc"></nav>
+  <div id="directions"></div>
+</main>
+
+<footer class="x-foot">Exploration only. Not part of the published docs site. Counts come from the system: <span id="x-counts"></span>.</footer>
+
+<script src="../../js/logo.js"></script>
+<script src="../../js/viz.js"></script>
+<script src="../../js/dashboards.js"></script>
+<script src="counts.js"></script>
+<script src="brand.js"></script>
+<script src="directions.js"></script>
+</body>
+</html>
