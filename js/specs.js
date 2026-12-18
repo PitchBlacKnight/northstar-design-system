@@ -1,4 +1,4 @@
-/* Figma specification documents, synced from NORTHSTAR DS (VZxmDNQiosTN6gqnvEQ65Z) on 2026-11-12.
+/* Figma specification documents, synced from NORTHSTAR DS (VZxmDNQiosTN6gqnvEQ65Z) on 2026-11-22.
    Component specs feed the Spec tab; WORKFLOWS feed composed pattern pages. Regenerate with tools/figma-spec-extract.mjs, do not hand-edit. */
 (function () {
   const NS = window.NS;
@@ -41,15 +41,15 @@
      {
       "type": "example",
       "label": "ACTUAL INSTANCE · Primary / Default / M",
-      "description": "Button instance, Hierarchy=Primary, State=Default, Size=M, label property 'Create account', showLeadingIcon=true (plus glyph, 16px icon slot). Visual: bg interactive/primary #023aff, radius 8px, padding 16px x 9px, gap 8px, min-width 96px, label Inter Medium 14px/20px. Specimen card bg background/elevated #1e1e24, radius 10px, padding 16px."
+      "description": "Button instance, Hierarchy=Primary, State=Default, Size=M, label property 'Create account', showLeadingIcon=true (plus glyph, 16px icon slot). Visual: bg interactive/primary #023aff, radius 4px, height 40px, padding 16px, gap 8px, min-width 96px, label Open Sans SemiBold 14px/20px. Specimen card bg background/elevated #1e1e24, radius 10px, padding 16px."
      },
      {
       "type": "text",
-      "text": "1 · Container: 8px corner radius; content-driven width with minimum width. 2 · Label: action verb + object; M uses 14px / 20px. 3 · Optional icon slots: leading and trailing visibility are booleans; current glyphs are plus marks."
+      "text": "1 · Container: 4px corner radius; content-driven width with minimum width. 2 · Label: action verb + object; M uses 14px / 20px. 3 · Optional icon slots: leading and trailing visibility are booleans; current glyphs are plus marks."
      },
      {
       "type": "text",
-      "text": "M primary / ghost: 38px • M secondary / outline: 40px"
+      "text": "S 32px • M 40px • L 48px, every hierarchy"
      }
     ]
    },
@@ -157,79 +157,79 @@
         "M",
         "interactive/primary #023aff",
         "none",
-        "text/on-primary (white); Inter Medium 14/20 (inferred, block not parsed)",
-        "16x9 / 8 / 96",
-        "radius 8"
+        "text/on-color (white); Open Sans SemiBold 14/20",
+        "16x4 / 8 / 96",
+        "radius 4, height 40"
        ],
        [
         "Primary",
         "Hover",
         "M",
-        "interactive/hover #3506ef",
+        "interactive/primary-hover #3506ef",
         "none",
-        "text/on-primary white",
-        "16x9 / 8 / 96",
+        "text/on-color white",
+        "16x4 / 8 / 96",
         ""
        ],
        [
         "Primary",
         "Pressed",
         "M",
-        "interactive/pressed #991bfa",
+        "interactive/primary-active #022ecc",
         "none",
-        "text/on-primary white",
-        "16x9 / 8 / 96",
+        "text/on-color white",
+        "16x4 / 8 / 96",
         ""
        ],
        [
         "Primary",
         "Disabled",
         "M",
-        "interactive/disabled #2c2c35",
+        "border/default #2c2c35",
         "none",
-        "text/secondary #d0d0da",
-        "16x9 / 8 / 96",
-        "opacity 64%"
+        "text/disabled #5b5b65",
+        "16x4 / 8 / 96",
+        "full opacity"
        ],
        [
         "Secondary",
         "Default",
         "M",
-        "background/surface #191932",
-        "1px border/default #2c2c35",
+        "interactive/secondary-bg #1e1e24",
+        "none",
         "text/primary white",
-        "16x9 / 8 / 96",
+        "16x4 / 8 / 96",
         ""
        ],
        [
         "Secondary",
         "Hover",
         "M",
-        "background/selected #2c2c35",
-        "1px border/default #2c2c35",
+        "interactive/secondary-hover #2c2c35",
+        "none",
         "text/primary white",
-        "16x9 / 8 / 96",
+        "16x4 / 8 / 96",
         ""
        ],
        [
         "Secondary",
         "Pressed",
         "M",
-        "background/surface #191932",
+        "interactive/secondary-hover #2c2c35",
         "1px interactive/primary #023aff",
         "text/primary white",
-        "16x9 / 8 / 96",
+        "16x4 / 8 / 96",
         ""
        ],
        [
         "Secondary",
         "Disabled",
         "M",
-        "background/surface #191932",
-        "1px border/default",
-        "text/primary white",
-        "16x9 / 8 / 96",
-        "opacity 64%"
+        "border/default #2c2c35",
+        "none",
+        "text/disabled #5b5b65",
+        "16x4 / 8 / 96",
+        "full opacity"
        ],
        [
         "Outline",
@@ -238,7 +238,7 @@
         "none",
         "1px border/default #2c2c35",
         "text/primary white",
-        "16x9 / 8 / 96",
+        "16x4 / 8 / 96",
         ""
        ],
        [
@@ -248,7 +248,7 @@
         "none",
         "1px interactive/primary #023aff",
         "text/primary white",
-        "16x9 / 8 / 96",
+        "16x4 / 8 / 96",
         ""
        ],
        [
@@ -256,10 +256,10 @@
         "Disabled",
         "M",
         "none",
-        "1px border/default",
+        "1px border/default #2c2c35",
         "text/disabled #5b5b65",
-        "16x9 / 8 / 96",
-        "opacity 64%"
+        "16x4 / 8 / 96",
+        "full opacity"
        ],
        [
         "Ghost",
@@ -268,17 +268,17 @@
         "none",
         "none",
         "text/primary white",
-        "16x9 / 8 / 96",
+        "16x4 / 8 / 96",
         ""
        ],
        [
         "Ghost",
         "Hover/Pressed",
         "M",
-        "background/selected #2c2c35",
+        "background/selected #16163a",
         "none",
         "text/primary white",
-        "16x9 / 8 / 96",
+        "16x4 / 8 / 96",
         ""
        ],
        [
@@ -288,8 +288,48 @@
         "none",
         "none",
         "text/disabled #5b5b65",
-        "16x9 / 8 / 96",
-        "opacity 64%"
+        "16x4 / 8 / 96",
+        "full opacity"
+       ],
+       [
+        "Danger",
+        "Default",
+        "M",
+        "interactive/danger #cc1a54",
+        "none",
+        "text/on-color white",
+        "16x4 / 8 / 96",
+        ""
+       ],
+       [
+        "Danger",
+        "Hover",
+        "M",
+        "interactive/danger-hover #b8174c",
+        "none",
+        "text/on-color white",
+        "16x4 / 8 / 96",
+        ""
+       ],
+       [
+        "Danger",
+        "Pressed",
+        "M",
+        "interactive/danger-active #a31443",
+        "none",
+        "text/on-color white",
+        "16x4 / 8 / 96",
+        ""
+       ],
+       [
+        "Danger",
+        "Disabled",
+        "M",
+        "border/default #2c2c35",
+        "none",
+        "text/disabled #5b5b65",
+        "16x4 / 8 / 96",
+        "full opacity"
        ],
        [
         "all",
@@ -297,9 +337,9 @@
         "S",
         "same as M",
         "same as M",
-        "same as M but Inter Medium 12/16",
-        "12x7 / 6 / 80",
-        "heights 30 (primary/ghost) / 32 (secondary/outline)"
+        "same as M but Open Sans Regular 12/16",
+        "12x4 / 4 / 80",
+        "height 32"
        ],
        [
         "all",
@@ -307,9 +347,9 @@
         "L",
         "same as M",
         "same as M",
-        "same as M but Inter Medium 16/24",
-        "20x12 / 8 / 112",
-        "heights 48 / 50"
+        "same as M but Open Sans SemiBold 16/24",
+        "20x4 / 8 / 112",
+        "height 48"
        ]
       ]
      }
@@ -329,14 +369,14 @@
       ],
       "rows": [
        [
-        "interactive/primary → hover → pressed",
+        "interactive/primary → primary-hover → primary-active",
         "--ns-interactive-primary → --ns-interactive-primary-hover → --ns-interactive-primary-active",
         "Name mapping observed; verify values per theme."
        ],
        [
-        "interactive/disabled; text/disabled",
+        "border/default; text/disabled",
         "Unavailable surface / label",
-        "Observed on sampled states; not accessibility approval."
+        "Disabled fill and label at full opacity; not accessibility approval."
        ],
        [
         "text/inverse; text/primary",
@@ -344,9 +384,9 @@
         "text/inverse on colored fills needs theme-specific contrast review."
        ],
        [
-        "background/surface; background/selected; border/default",
-        "Supporting action surface, hover fill, outline",
-        "Semantic bindings observed; Dark surface values drift online."
+        "interactive/secondary-bg; interactive/secondary-hover; border/default",
+        "Secondary fill, secondary hover, outline",
+        "Semantic bindings; values match the code."
        ]
       ]
      },
@@ -412,9 +452,9 @@
         "Map booleans to optional icons; do not infer icon-only API."
        ],
        [
-        "M observed 38 / 40px",
-        "S36 / M40 / L48 / XL52px; shape rounded / square",
-        "P1: reconcile dimensions and migration; XL / shape remain legacy."
+        "S 32 / M 40 / L 48px",
+        "S32 / M40 / L48 / XL52px; shape rounded / square",
+        "S, M and L match; XL / shape remain legacy."
        ]
       ]
      },
@@ -493,7 +533,7 @@
      },
      {
       "type": "text",
-      "text": "60 variants named 'Hierarchy=X, State=Y, Size=Z' (4x5x3), ids 4038:31357 to 4038:31733. Icon slot: 16x16 plus glyph (two rounded 1px rects 10x2 and 2x10), colored to match label. All variants: radius 8px, Inter Medium label."
+      "text": "60 variants named 'Hierarchy=X, State=Y, Size=Z' (4x5x3), ids 4038:31357 to 4038:31733. Icon slot: 16x16 plus glyph (two rounded 1px rects 10x2 and 2x10), colored to match label. All variants: radius 4px, Open Sans label."
      },
      {
       "type": "table",
@@ -503,32 +543,32 @@
        "Padding (x,y)",
        "Gap",
        "Label font",
-       "Heights (Primary/Ghost; Secondary/Outline)"
+       "Height"
       ],
       "rows": [
        [
         "S",
         "80",
-        "12,7",
-        "6",
-        "Inter Medium 12/16",
-        "30; 32"
+        "12,4",
+        "4",
+        "Open Sans Regular 12/16",
+        "32"
        ],
        [
         "M",
         "96",
-        "16,9",
+        "16,4",
         "8",
-        "Inter Medium 14/20",
-        "38; 40"
+        "Open Sans SemiBold 14/20",
+        "40"
        ],
        [
         "L",
         "112",
-        "20,12",
+        "20,4",
         "8",
-        "Inter Medium 16/24",
-        "48; 50"
+        "Open Sans SemiBold 16/24",
+        "48"
        ]
       ]
      },
@@ -548,53 +588,53 @@
         "Default",
         "interactive/primary #023aff",
         "-",
-        "text/on-primary (white)",
+        "text/on-color (white)",
         "100"
        ],
        [
         "Primary",
         "Hover",
-        "interactive/hover #3506ef",
+        "interactive/primary-hover #3506ef",
         "-",
-        "text/on-primary white",
+        "text/on-color white",
         "100"
        ],
        [
         "Primary",
         "Pressed",
-        "interactive/pressed #991bfa",
+        "interactive/primary-active #022ecc",
         "-",
-        "text/on-primary white",
+        "text/on-color white",
         "100"
        ],
        [
         "Primary",
         "Disabled",
-        "interactive/disabled #2c2c35",
+        "border/default #2c2c35",
         "-",
-        "text/secondary #d0d0da",
-        "64%"
+        "text/disabled #5b5b65",
+        "100"
        ],
        [
         "Secondary",
         "Default",
-        "background/surface #191932",
-        "border/default #2c2c35",
+        "interactive/secondary-bg #1e1e24",
+        "-",
         "text/primary white",
         "100"
        ],
        [
         "Secondary",
         "Hover",
-        "background/selected #2c2c35",
-        "border/default",
+        "interactive/secondary-hover #2c2c35",
+        "-",
         "text/primary white",
         "100"
        ],
        [
         "Secondary",
         "Pressed",
-        "background/surface",
+        "interactive/secondary-hover #2c2c35",
         "interactive/primary #023aff",
         "text/primary white",
         "100"
@@ -602,16 +642,16 @@
        [
         "Secondary",
         "Disabled",
-        "background/surface",
-        "border/default",
-        "text/primary white",
-        "64%"
+        "border/default #2c2c35",
+        "-",
+        "text/disabled #5b5b65",
+        "100"
        ],
        [
         "Outline",
         "Default",
         "none",
-        "border/default",
+        "border/default #2c2c35",
         "text/primary white",
         "100"
        ],
@@ -619,7 +659,7 @@
         "Outline",
         "Hover",
         "none",
-        "interactive/primary",
+        "interactive/primary #023aff",
         "text/primary white",
         "100"
        ],
@@ -627,7 +667,7 @@
         "Outline",
         "Pressed",
         "none",
-        "interactive/primary",
+        "interactive/primary #023aff",
         "text/primary white",
         "100"
        ],
@@ -635,9 +675,9 @@
         "Outline",
         "Disabled",
         "none",
-        "border/default",
+        "border/default #2c2c35",
         "text/disabled #5b5b65",
-        "64%"
+        "100"
        ],
        [
         "Ghost",
@@ -650,7 +690,7 @@
        [
         "Ghost",
         "Hover",
-        "background/selected #2c2c35",
+        "background/selected #16163a",
         "-",
         "text/primary white",
         "100"
@@ -658,7 +698,7 @@
        [
         "Ghost",
         "Pressed",
-        "background/selected #2c2c35",
+        "background/selected #16163a",
         "-",
         "text/primary white",
         "100"
@@ -669,7 +709,39 @@
         "none",
         "-",
         "text/disabled #5b5b65",
-        "64%"
+        "100"
+       ],
+       [
+        "Danger",
+        "Default",
+        "interactive/danger #cc1a54",
+        "-",
+        "text/on-color white",
+        "100"
+       ],
+       [
+        "Danger",
+        "Hover",
+        "interactive/danger-hover #b8174c",
+        "-",
+        "text/on-color white",
+        "100"
+       ],
+       [
+        "Danger",
+        "Pressed",
+        "interactive/danger-active #a31443",
+        "-",
+        "text/on-color white",
+        "100"
+       ],
+       [
+        "Danger",
+        "Disabled",
+        "border/default #2c2c35",
+        "-",
+        "text/disabled #5b5b65",
+        "100"
        ]
       ]
      },
@@ -724,7 +796,7 @@
      {
       "type": "example",
       "label": "RECOMMENDED COMPOSITION · demo data",
-      "description": "Label text 'Billing email' (Inter SemiBold 12/18, text/secondary); Text input instance 'Labeled field specimen' 400px wide x 36px (Medium), bg gray/9 #0f0f13, radius 5px, entered text 'billing@atlas.example' Open Sans 14/20 gray/2 #a9a9b7 at left 14px; helper text 'We’ll send invoices to this address.' (Open Sans 14/20 text/secondary)."
+      "description": "Label text 'Billing email' (Inter SemiBold 12/18, text/secondary); Text input instance 'Labeled field specimen' 400px wide x 40px (Medium), bg field/bg #121216, radius 4px, entered text 'billing@atlas.example' Open Sans 14/20 gray/2 #a9a9b7 at left 14px; helper text 'We’ll send invoices to this address.' (Open Sans 14/20 text/secondary)."
      },
      {
       "type": "text",
@@ -751,7 +823,7 @@
       "rows": [
        [
         "Size",
-        "Small 32px · Medium 36px · Large 48px",
+        "Small 32px · Medium 40px · Large 48px",
         "Small"
        ],
        [
@@ -799,7 +871,7 @@
        "Fill",
        "Border",
        "Placeholder color",
-       "Other (all sizes: width 220, radius 5px; heights S 32 / M 36 / L 48)"
+       "Other (all sizes: width 220, radius 4px; heights S 32 / M 40 / L 48)"
       ],
       "rows": [
        [
@@ -880,8 +952,8 @@
        ],
        [
         "Size Small / Medium / Large",
-        "s / m / l modifiers → 32 / 36 / 48px",
-        "Sizes match; bare ns-input is 40px, medium modifier is 36px."
+        "s / m / l modifiers → 32 / 40 / 48px",
+        "Sizes match; bare ns-input and the medium modifier are both 40px."
        ]
       ]
      },
@@ -1293,7 +1365,7 @@
      {
       "type": "example",
       "label": "ACTUAL TRIGGER + MENU · composed open illustration",
-      "description": "Two real instances stacked: Dropdown / Trigger (Content=Text, State=Default, 150×42, label 'Dropdown') above Dropdown / Menu (Items=4, 200×174), 8px gap, inside card bg background/elevated #1e1e24 radius 10 padding 20."
+      "description": "Two real instances stacked: Dropdown / Trigger (Content=Text, State=Default, 150×40, label 'Dropdown') above Dropdown / Menu (Items=4, 200×174), 8px gap, inside card bg background/elevated #1e1e24 radius 10 padding 20."
      },
      {
       "type": "text",
@@ -1322,12 +1394,12 @@
        [
         "Trigger · 1842:24092 · 9",
         "Content: Text / Icon / Two icons",
-        "Two icons; 176 × 42px"
+        "Two icons; 176 × 40px"
        ],
        [
         "Trigger",
         "State: Default / Hover / Disabled",
-        "Default; Text 150 × 42px; Icon 36 × 36px"
+        "Default; Text 150 × 40px; Icon 36 × 36px"
        ],
        [
         "Menu · 1842:24065 · 4",
@@ -1365,7 +1437,7 @@
      {
       "type": "example",
       "label": "Trigger state matrix",
-      "description": "Rows: Text, Icon, Two icons; columns Default, Hover, Disabled. Dropdown / Trigger instances. Text: label 'Dropdown' (Open Sans Bold 16px/24, gray/0 #f5f5ff) + 18px Arrow down chevron, padding 9px 12px 9px 20px, gap 16, 150×42. Icon: only 18px chevron, padding 9px, 36×36. Two icons: 18px Setting icon + 'Dropdown' + chevron, padding 9px 12px, gap 24 (inner gap 8), 176×42. Radius 6px. Default bg gray/8 #1e1e24; Hover bg gray/7 #2c2c35; Disabled opacity 25% (bg gray/8; Icon disabled bg gray/9 #0f0f13)."
+      "description": "Rows: Text, Icon, Two icons; columns Default, Hover, Disabled. Dropdown / Trigger instances. Text: label 'Dropdown' (Open Sans Bold 16px/24, gray/0 #f5f5ff) + 18px Arrow down chevron, padding 8px 12px 8px 20px, gap 16, 150×40. Icon: only 18px chevron, padding 9px, 36×36. Two icons: 18px Setting icon + 'Dropdown' + chevron, padding 8px 12px, gap 24 (inner gap 8), 176×40. Radius 4px. Default bg interactive/secondary-bg #1e1e24; Hover bg interactive/secondary-hover #2c2c35; Disabled bg border/default #2c2c35 with a text/disabled label, at full opacity."
      },
      {
       "type": "label",
@@ -1411,9 +1483,9 @@
         "Map to semantic text roles; contrast review by theme."
        ],
        [
-        "gray/7; gray/8; gray/9",
+        "interactive/secondary-hover; interactive/secondary-bg; gray/9",
         "Hover surface; trigger; menu surface",
-        "Map background/selected, background/surface, background/elevated; Dark values drift."
+        "Trigger is on semantic fills; the menu still uses a primitive."
        ],
        [
         "body-1 and body-2 size / line-height",
@@ -5850,7 +5922,7 @@
     "blocks": [
      {
       "type": "text",
-      "text": "1 · Control: 340px, background/elevated, border/default, 8px radius. 2 · Tags: widget/band pills with a remove mark. 3 · Query: placeholder in text/tertiary. 4 · List: below the control when open, the active row in background/selected."
+      "text": "1 · Control: 340px, field/bg, no border, 4px radius. 2 · Tags: widget/band pills with a remove mark. 3 · Query: placeholder in text/tertiary. 4 · List: below the control when open, the active row in background/selected."
      },
      {
       "type": "example",
@@ -5906,13 +5978,13 @@
       "rows": [
        [
         "Control fill",
-        "background/elevated",
+        "field/bg",
         "Field surface"
        ],
        [
         "Control stroke",
-        "border/default",
-        "interactive/primary when Open"
+        "none; focus/field",
+        "1px focus/field when Open"
        ],
        [
         "Tag",
@@ -5936,7 +6008,7 @@
        ],
        [
         "Disabled",
-        "Opacity 45%",
+        "opacity/disabled (40%)",
         "Whole component"
        ]
       ]
@@ -6504,7 +6576,7 @@
     "blocks": [
      {
       "type": "text",
-      "text": "1 · Track: background/secondary with a border/default stroke, 8px radius. 2 · Selected segment: background/elevated, SemiBold text/primary. 3 · Other segments: Regular text/secondary. 4 · Disabled segment: text/disabled."
+      "text": "1 · Track: background/secondary with a border/default stroke, 4px radius. 2 · Selected segment: background/elevated, SemiBold text/primary. 3 · Other segments: Regular text/secondary. 4 · Disabled segment: text/disabled."
      },
      {
       "type": "example",
@@ -6668,7 +6740,7 @@
     "blocks": [
      {
       "type": "text",
-      "text": "1 · Container: 136 by 40, background/secondary, border/default, 8px radius. 2 · Decrement and increment: 40px buttons, text/secondary. 3 · Value: SemiBold 16, text/primary. 4 · Disabled limit: text/disabled on the button that cannot move."
+      "text": "1 · Container: 136 by 40, field/bg, no border, 4px radius. 2 · Decrement and increment: 40px buttons, text/secondary. 3 · Value: SemiBold 16, text/primary. 4 · Disabled limit: text/disabled on the button that cannot move."
      },
      {
       "type": "example",
@@ -6730,13 +6802,13 @@
       "rows": [
        [
         "Container fill",
-        "background/secondary",
+        "field/bg",
         "Field surface"
        ],
        [
-        "Container stroke",
-        "border/default",
-        "1px, 8px radius"
+        "Container radius",
+        "radius/sm",
+        "4px, no border"
        ],
        [
         "Value",
@@ -6755,7 +6827,7 @@
        ],
        [
         "Disabled",
-        "Opacity 45%",
+        "opacity/disabled (40%)",
         "Whole component"
        ]
       ]
@@ -7317,7 +7389,7 @@
     "blocks": [
      {
       "type": "text",
-      "text": "1 · Container: 32, 40 or 48px square, 8px radius. 2 · Icon: three-dot More icon, 14, 16 or 20px. 3 · Hierarchy sets the fill and the icon color. 4 · Focus: 2px focus/ring outside the container. 5 · Disabled: 45% opacity."
+      "text": "1 · Container: 32, 40 or 48px square, 4px radius. 2 · Icon: three-dot More icon, 14, 16 or 20px. 3 · Hierarchy sets the fill and the icon color. 4 · Focus: 2px focus/ring outside the container. 5 · Disabled: border/default fill, text/disabled icon."
      },
      {
       "type": "example",
@@ -7337,7 +7409,7 @@
     "blocks": [
      {
       "type": "text",
-      "text": "Icon button · set 4466:661 · page \"Icon button\" in the NorthStar file."
+      "text": "Icon button · set 4466:661 · page \"Buttons\" (folded into Buttons) in the NorthStar file."
      },
      {
       "type": "table",
@@ -7386,7 +7458,7 @@
        [
         "Primary fill",
         "interactive/primary",
-        "Hover interactive/hover, pressed interactive/pressed"
+        "Hover interactive/primary-hover, pressed interactive/primary-active"
        ],
        [
         "Primary icon",
@@ -7396,7 +7468,7 @@
        [
         "Secondary fill and stroke",
         "background/elevated, border/default",
-        "Hover background/hover, pressed background/selected"
+        "Hover interactive/secondary-hover, pressed background/selected"
        ],
        [
         "Ghost icon",
@@ -7415,8 +7487,8 @@
        ],
        [
         "Disabled",
-        "Opacity 45%",
-        "Whole component"
+        "border/default, text/disabled",
+        "Fill and icon, full opacity"
        ]
       ]
      },
@@ -7438,7 +7510,7 @@
        "Targets are 32px or larger in every size.",
        "The focus ring is visible on every hierarchy.",
        "Danger is named in text, not only colored.",
-       "Disabled is 45% opacity and not focusable."
+       "Disabled uses border/default and text/disabled, and is not focusable."
       ]
      }
     ]
@@ -11181,6 +11253,1378 @@
      {
       "type": "text",
       "text": "The panel is 360px wide in the docs. Messages wrap at 85% of the log width; the log scrolls and the composer stays pinned."
+     }
+    ]
+   }
+  ]
+ },
+ "area-chart": {
+  "nodeId": "4794:2002",
+  "title": "Area chart",
+  "category": "NORTHSTAR DS / COMPONENT SPECIFICATION · 60",
+  "revision": "Reviewed 22 Nov 2026",
+  "summary": "A data visualization card that shows how two parts add up to a total over time. Built natively for NorthStar; the chart type comes from the Bklit UI list and no code was imported. Five sizes, three component properties, every fill bound to Semantic / Colors.",
+  "meta": {
+   "Review status": "Built 22 Nov 2026 from js/charts.js, not yet source-reviewed",
+   "Parity status": "Docs site renders the same data as SVG",
+   "Evidence boundary": "Figma inspection, not runtime or AT testing"
+  },
+  "sections": [
+   {
+    "nodeId": "4794:2018",
+    "number": "01",
+    "heading": "Purpose / when not to use",
+    "blocks": [
+     {
+      "type": "note",
+      "heading": "USE",
+      "text": "A total over time that is made of two or three parts."
+     },
+     {
+      "type": "note",
+      "heading": "DO NOT USE",
+      "text": "Parts that do not add up to a total (use Line chart) or a single period (use Pie chart)."
+     }
+    ]
+   },
+   {
+    "nodeId": "4794:2029",
+    "number": "02",
+    "heading": "Visual anatomy",
+    "blocks": [
+     {
+      "type": "text",
+      "text": "1 · Container: widget/bg fill, border/subtle stroke, radius/xl. 2 · Header: Title, Value with Trend, Description, optional Icon. 3 · Plot: two stacked areas, chart/series-1 below at 50% and chart/series-3 above at 40%, each with a 2px edge line; gridlines in widget/grid."
+     },
+     {
+      "type": "example",
+      "label": "Chart / Area",
+      "description": "Area instance, Size=Medium, Value '212,400', Title 'Sessions', Show icon=false."
+     },
+     {
+      "type": "text",
+      "text": "Sizes: Small 330 wide (header left, mini plot right, no axes) · Vertical small 192 wide, no axes · Medium 375 wide with axes and labels · Large 375 wide with a divider and two-KPI summary · XL 800 wide, three KPIs."
+     }
+    ]
+   },
+   {
+    "nodeId": "4794:2036",
+    "number": "03",
+    "heading": "Actual Figma API / defaults",
+    "blocks": [
+     {
+      "type": "text",
+      "text": "Chart / Area · set 4792:216 · page \"Area chart\" under DATA VIZ."
+     },
+     {
+      "type": "table",
+      "columns": [
+       "Property",
+       "Type",
+       "Default",
+       "Notes"
+      ],
+      "rows": [
+       [
+        "Size",
+        "VARIANT",
+        "Small",
+        "Small, Vertical small, Medium, Large, XL. Medium is the recommended default."
+       ],
+       [
+        "Title",
+        "TEXT",
+        "Sessions",
+        "Binds to the header title. In XL it binds to the first KPI title."
+       ],
+       [
+        "Value",
+        "TEXT",
+        "212,400",
+        "Binds to the headline figure. In Large it binds to the first summary figure."
+       ],
+       [
+        "Show icon",
+        "BOOLEAN",
+        "false",
+        "Off by default. Turn it on in Medium or XL; Small keeps text and plot only."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "nodeId": "4794:2067",
+    "number": "04",
+    "heading": "Current bindings / semantic mapping",
+    "blocks": [
+     {
+      "type": "table",
+      "columns": [
+       "Layer",
+       "Token",
+       "Role"
+      ],
+      "rows": [
+       [
+        "Container fill",
+        "widget/bg",
+        "Card surface, same as the other data viz widgets"
+       ],
+       [
+        "Container stroke",
+        "border/subtle",
+        "1px hairline"
+       ],
+       [
+        "Container radius",
+        "radius/xl",
+        "12px"
+       ],
+       [
+        "Organic area and edge",
+        "chart/series-1",
+        "50% area, 2px edge"
+       ],
+       [
+        "Paid area and edge",
+        "chart/series-3",
+        "40% area, 2px edge"
+       ],
+       [
+        "Gridline",
+        "widget/grid",
+        "1px"
+       ],
+       [
+        "Title, Value",
+        "text/primary",
+        "Open Sans SemiBold 14, Bold 28"
+       ],
+       [
+        "Axis label, Description",
+        "text/chart-label",
+        "Open Sans Regular 11 and 12"
+       ],
+       [
+        "Trend",
+        "status/success",
+        "Open Sans SemiBold 12"
+       ],
+       [
+        "Padding, gaps",
+        "spacing/5 to spacing/7, spacing/2 to spacing/4",
+        "16 or 24px padding; 4, 8, 12, 16, 20px gaps"
+       ]
+      ]
+     },
+     {
+      "type": "text",
+      "text": "Every color is an existing Semantic / Colors token, so Light, Dark and High Contrast resolve through the modes with no new hex values."
+     }
+    ]
+   },
+   {
+    "nodeId": "4794:2117",
+    "number": "05",
+    "heading": "Accessibility contract",
+    "blocks": [
+     {
+      "type": "checklist",
+      "items": [
+       "The chart has a text equivalent: role=\"img\" with an aria-label that states the shape of the data, and a list or table of the values nearby.",
+       "Series are told apart by position, label or shape, not color alone.",
+       "Marks meet 3:1 against the card surface in Light, Dark and High Contrast.",
+       "Trend text carries its sign (+ or -), not just color.",
+       "Not interactive. If marks become links or filters, add focus rings from focus/ring and a keyboard order."
+      ]
+     }
+    ]
+   },
+   {
+    "nodeId": "4794:2127",
+    "number": "06",
+    "heading": "Responsive / content rules",
+    "blocks": [
+     {
+      "type": "text",
+      "text": "Pick the size by container width: Small and Vertical small under 360px, Medium and Large at 360 to 600px, XL above 720px. Keep titles to three words and values to one figure with its unit."
+     }
+    ]
+   }
+  ]
+ },
+ "composed-chart": {
+  "nodeId": "4794:2212",
+  "title": "Composed chart",
+  "category": "NORTHSTAR DS / COMPONENT SPECIFICATION · 61",
+  "revision": "Reviewed 22 Nov 2026",
+  "summary": "A data visualization card that pairs a count as bars with a rate as a line on its own scale. Built natively for NorthStar; the chart type comes from the Bklit UI list and no code was imported. Five sizes, three component properties, every fill bound to Semantic / Colors.",
+  "meta": {
+   "Review status": "Built 22 Nov 2026 from js/charts.js, not yet source-reviewed",
+   "Parity status": "Docs site renders the same data as SVG",
+   "Evidence boundary": "Figma inspection, not runtime or AT testing"
+  },
+  "sections": [
+   {
+    "nodeId": "4794:2228",
+    "number": "01",
+    "heading": "Purpose / when not to use",
+    "blocks": [
+     {
+      "type": "note",
+      "heading": "USE",
+      "text": "Two measures with different units over the same periods, such as orders and conversion rate."
+     },
+     {
+      "type": "note",
+      "heading": "DO NOT USE",
+      "text": "Two measures that share a unit (use Line chart), or more than two measures."
+     }
+    ]
+   },
+   {
+    "nodeId": "4794:2239",
+    "number": "02",
+    "heading": "Visual anatomy",
+    "blocks": [
+     {
+      "type": "text",
+      "text": "1 · Container: widget/bg fill, border/subtle stroke, radius/xl. 2 · Header: Title, Value with Trend, Description, optional Icon. 3 · Plot: bars in chart/series-1 at 85%, a 2.5px chart/series-3 line with a dot on the latest point, a left axis for the bars and a right axis for the line; gridlines in widget/grid."
+     },
+     {
+      "type": "example",
+      "label": "Chart / Composed",
+      "description": "Composed instance, Size=Medium, Value '9,860', Title 'Orders', Show icon=false."
+     },
+     {
+      "type": "text",
+      "text": "Sizes: Small 330 wide (header left, mini plot right, no axes) · Vertical small 192 wide, no axes · Medium 375 wide with axes and labels · Large 375 wide with a divider and two-KPI summary · XL 800 wide, three KPIs."
+     }
+    ]
+   },
+   {
+    "nodeId": "4794:2246",
+    "number": "03",
+    "heading": "Actual Figma API / defaults",
+    "blocks": [
+     {
+      "type": "text",
+      "text": "Chart / Composed · set 4792:506 · page \"Composed chart\" under DATA VIZ."
+     },
+     {
+      "type": "table",
+      "columns": [
+       "Property",
+       "Type",
+       "Default",
+       "Notes"
+      ],
+      "rows": [
+       [
+        "Size",
+        "VARIANT",
+        "Small",
+        "Small, Vertical small, Medium, Large, XL. Medium is the recommended default."
+       ],
+       [
+        "Title",
+        "TEXT",
+        "Orders",
+        "Binds to the header title. In XL it binds to the first KPI title."
+       ],
+       [
+        "Value",
+        "TEXT",
+        "9,860",
+        "Binds to the headline figure. In Large it binds to the first summary figure."
+       ],
+       [
+        "Show icon",
+        "BOOLEAN",
+        "false",
+        "Off by default. Turn it on in Medium or XL; Small keeps text and plot only."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "nodeId": "4794:2277",
+    "number": "04",
+    "heading": "Current bindings / semantic mapping",
+    "blocks": [
+     {
+      "type": "table",
+      "columns": [
+       "Layer",
+       "Token",
+       "Role"
+      ],
+      "rows": [
+       [
+        "Container fill",
+        "widget/bg",
+        "Card surface, same as the other data viz widgets"
+       ],
+       [
+        "Container stroke",
+        "border/subtle",
+        "1px hairline"
+       ],
+       [
+        "Container radius",
+        "radius/xl",
+        "12px"
+       ],
+       [
+        "Bars",
+        "chart/series-1",
+        "85% opacity, round ends"
+       ],
+       [
+        "Rate line and latest point",
+        "chart/series-3",
+        "2.5px line"
+       ],
+       [
+        "Gridline",
+        "widget/grid",
+        "1px"
+       ],
+       [
+        "Title, Value",
+        "text/primary",
+        "Open Sans SemiBold 14, Bold 28"
+       ],
+       [
+        "Axis label, Description",
+        "text/chart-label",
+        "Open Sans Regular 11 and 12"
+       ],
+       [
+        "Trend",
+        "status/success",
+        "Open Sans SemiBold 12"
+       ],
+       [
+        "Padding, gaps",
+        "spacing/5 to spacing/7, spacing/2 to spacing/4",
+        "16 or 24px padding; 4, 8, 12, 16, 20px gaps"
+       ]
+      ]
+     },
+     {
+      "type": "text",
+      "text": "Every color is an existing Semantic / Colors token, so Light, Dark and High Contrast resolve through the modes with no new hex values."
+     }
+    ]
+   },
+   {
+    "nodeId": "4794:2327",
+    "number": "05",
+    "heading": "Accessibility contract",
+    "blocks": [
+     {
+      "type": "checklist",
+      "items": [
+       "The chart has a text equivalent: role=\"img\" with an aria-label that states the shape of the data, and a list or table of the values nearby.",
+       "Series are told apart by position, label or shape, not color alone.",
+       "Marks meet 3:1 against the card surface in Light, Dark and High Contrast.",
+       "Trend text carries its sign (+ or -), not just color.",
+       "Not interactive. If marks become links or filters, add focus rings from focus/ring and a keyboard order."
+      ]
+     }
+    ]
+   },
+   {
+    "nodeId": "4794:2337",
+    "number": "06",
+    "heading": "Responsive / content rules",
+    "blocks": [
+     {
+      "type": "text",
+      "text": "Pick the size by container width: Small and Vertical small under 360px, Medium and Large at 360 to 600px, XL above 720px. Keep titles to three words and values to one figure with its unit."
+     }
+    ]
+   }
+  ]
+ },
+ "profit-loss-chart": {
+  "nodeId": "4794:2434",
+  "title": "Profit and loss chart",
+  "category": "NORTHSTAR DS / COMPONENT SPECIFICATION · 62",
+  "revision": "Reviewed 22 Nov 2026",
+  "summary": "A data visualization card that shows a monthly result that moves above and below zero. Built natively for NorthStar; the chart type comes from the Bklit UI list and no code was imported. Five sizes, three component properties, every fill bound to Semantic / Colors.",
+  "meta": {
+   "Review status": "Built 22 Nov 2026 from js/charts.js, not yet source-reviewed",
+   "Parity status": "Docs site renders the same data as SVG",
+   "Evidence boundary": "Figma inspection, not runtime or AT testing"
+  },
+  "sections": [
+   {
+    "nodeId": "4794:2450",
+    "number": "01",
+    "heading": "Purpose / when not to use",
+    "blocks": [
+     {
+      "type": "note",
+      "heading": "USE",
+      "text": "A result that can be a gain or a loss, period by period."
+     },
+     {
+      "type": "note",
+      "heading": "DO NOT USE",
+      "text": "Values that never go below zero (use Line chart or Area chart)."
+     }
+    ]
+   },
+   {
+    "nodeId": "4794:2461",
+    "number": "02",
+    "heading": "Visual anatomy",
+    "blocks": [
+     {
+      "type": "text",
+      "text": "1 · Container: widget/bg fill, border/subtle stroke, radius/xl. 2 · Header: Title, Value with Trend, Description, optional Icon. 3 · Plot: a 1px zero line in chart/target; the line and a 16% area in status/success above zero and status/error below it, split where the line crosses zero."
+     },
+     {
+      "type": "example",
+      "label": "Chart / Profit and loss",
+      "description": "Profit and loss instance, Size=Medium, Value '$18,400', Title 'Net result', Show icon=false."
+     },
+     {
+      "type": "text",
+      "text": "Sizes: Small 330 wide (header left, mini plot right, no axes) · Vertical small 192 wide, no axes · Medium 375 wide with axes and labels · Large 375 wide with a divider and two-KPI summary · XL 800 wide, three KPIs."
+     }
+    ]
+   },
+   {
+    "nodeId": "4794:2468",
+    "number": "03",
+    "heading": "Actual Figma API / defaults",
+    "blocks": [
+     {
+      "type": "text",
+      "text": "Chart / Profit and loss · set 4792:807 · page \"Profit and loss chart\" under DATA VIZ."
+     },
+     {
+      "type": "table",
+      "columns": [
+       "Property",
+       "Type",
+       "Default",
+       "Notes"
+      ],
+      "rows": [
+       [
+        "Size",
+        "VARIANT",
+        "Small",
+        "Small, Vertical small, Medium, Large, XL. Medium is the recommended default."
+       ],
+       [
+        "Title",
+        "TEXT",
+        "Net result",
+        "Binds to the header title. In XL it binds to the first KPI title."
+       ],
+       [
+        "Value",
+        "TEXT",
+        "$18,400",
+        "Binds to the headline figure. In Large it binds to the first summary figure."
+       ],
+       [
+        "Show icon",
+        "BOOLEAN",
+        "false",
+        "Off by default. Turn it on in Medium or XL; Small keeps text and plot only."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "nodeId": "4794:2499",
+    "number": "04",
+    "heading": "Current bindings / semantic mapping",
+    "blocks": [
+     {
+      "type": "table",
+      "columns": [
+       "Layer",
+       "Token",
+       "Role"
+      ],
+      "rows": [
+       [
+        "Container fill",
+        "widget/bg",
+        "Card surface, same as the other data viz widgets"
+       ],
+       [
+        "Container stroke",
+        "border/subtle",
+        "1px hairline"
+       ],
+       [
+        "Container radius",
+        "radius/xl",
+        "12px"
+       ],
+       [
+        "Gain line and area",
+        "status/success",
+        "2px line, 16% area"
+       ],
+       [
+        "Loss line and area",
+        "status/error",
+        "2px line, 16% area"
+       ],
+       [
+        "Zero line",
+        "chart/target",
+        "Alias text/primary"
+       ],
+       [
+        "Title, Value",
+        "text/primary",
+        "Open Sans SemiBold 14, Bold 28"
+       ],
+       [
+        "Axis label, Description",
+        "text/chart-label",
+        "Open Sans Regular 11 and 12"
+       ],
+       [
+        "Trend",
+        "status/success",
+        "Open Sans SemiBold 12"
+       ],
+       [
+        "Padding, gaps",
+        "spacing/5 to spacing/7, spacing/2 to spacing/4",
+        "16 or 24px padding; 4, 8, 12, 16, 20px gaps"
+       ]
+      ]
+     },
+     {
+      "type": "text",
+      "text": "Gain and loss use status/success and status/error on purpose: the chart shows a result. Every color is an existing Semantic / Colors token, so Light, Dark and High Contrast resolve through the modes with no new hex values."
+     }
+    ]
+   },
+   {
+    "nodeId": "4794:2549",
+    "number": "05",
+    "heading": "Accessibility contract",
+    "blocks": [
+     {
+      "type": "checklist",
+      "items": [
+       "The chart has a text equivalent: role=\"img\" with an aria-label that states the shape of the data, and a list or table of the values nearby.",
+       "Gain and loss are told apart by position above or below the zero line, not color alone.",
+       "Marks meet 3:1 against the card surface in Light, Dark and High Contrast.",
+       "Trend text carries its sign (+ or -), not just color.",
+       "Not interactive. If marks become links or filters, add focus rings from focus/ring and a keyboard order."
+      ]
+     }
+    ]
+   },
+   {
+    "nodeId": "4794:2559",
+    "number": "06",
+    "heading": "Responsive / content rules",
+    "blocks": [
+     {
+      "type": "text",
+      "text": "Pick the size by container width: Small and Vertical small under 360px, Medium and Large at 360 to 600px, XL above 720px. Keep titles to three words and values to one figure with its unit."
+     }
+    ]
+   }
+  ]
+ },
+ "choropleth-chart": {
+  "nodeId": "4794:2647",
+  "title": "Choropleth chart",
+  "category": "NORTHSTAR DS / COMPONENT SPECIFICATION · 63",
+  "revision": "Reviewed 22 Nov 2026",
+  "summary": "A data visualization card that compares a value across US states on a grid of equal tiles. Built natively for NorthStar; the chart type comes from the Bklit UI list and no code was imported. Five sizes, three component properties, every fill bound to Semantic / Colors.",
+  "meta": {
+   "Review status": "Built 22 Nov 2026 from js/charts.js, not yet source-reviewed",
+   "Parity status": "Docs site renders the same data as SVG",
+   "Evidence boundary": "Figma inspection, not runtime or AT testing"
+  },
+  "sections": [
+   {
+    "nodeId": "4794:2663",
+    "number": "01",
+    "heading": "Purpose / when not to use",
+    "blocks": [
+     {
+      "type": "note",
+      "heading": "USE",
+      "text": "A value by US state when every state should be visible, including the small ones."
+     },
+     {
+      "type": "note",
+      "heading": "DO NOT USE",
+      "text": "Exact comparison between states (use Bar chart), or regions outside the United States."
+     }
+    ]
+   },
+   {
+    "nodeId": "4794:2674",
+    "number": "02",
+    "heading": "Visual anatomy",
+    "blocks": [
+     {
+      "type": "text",
+      "text": "1 · Container: widget/bg fill, border/subtle stroke, radius/xl. 2 · Header: Title, Value with Trend, Description, optional Icon. 3 · Plot: one square tile per state on a 12 by 8 grid, chart/series-1 in five opacity steps from 18% to 100%; states with no data in chart/track; a legend from Fewer to More with a No data key."
+     },
+     {
+      "type": "example",
+      "label": "Chart / Choropleth",
+      "description": "Choropleth instance, Size=Medium, Value '41,200', Title 'Active accounts', Show icon=false."
+     },
+     {
+      "type": "text",
+      "text": "Sizes: Small 330 wide (header left, mini plot right, no axes) · Vertical small 192 wide, no axes · Medium 375 wide with axes and labels · Large 375 wide with a divider and two-KPI summary · XL 800 wide, three KPIs."
+     }
+    ]
+   },
+   {
+    "nodeId": "4794:2681",
+    "number": "03",
+    "heading": "Actual Figma API / defaults",
+    "blocks": [
+     {
+      "type": "text",
+      "text": "Chart / Choropleth · set 4792:1292 · page \"Choropleth chart\" under DATA VIZ."
+     },
+     {
+      "type": "table",
+      "columns": [
+       "Property",
+       "Type",
+       "Default",
+       "Notes"
+      ],
+      "rows": [
+       [
+        "Size",
+        "VARIANT",
+        "Small",
+        "Small, Vertical small, Medium, Large, XL. Medium is the recommended default."
+       ],
+       [
+        "Title",
+        "TEXT",
+        "Active accounts",
+        "Binds to the header title. In XL it binds to the first KPI title."
+       ],
+       [
+        "Value",
+        "TEXT",
+        "41,200",
+        "Binds to the headline figure. In Large it binds to the first summary figure."
+       ],
+       [
+        "Show icon",
+        "BOOLEAN",
+        "false",
+        "Off by default. Turn it on in Medium or XL; Small keeps text and plot only."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "nodeId": "4794:2712",
+    "number": "04",
+    "heading": "Current bindings / semantic mapping",
+    "blocks": [
+     {
+      "type": "table",
+      "columns": [
+       "Layer",
+       "Token",
+       "Role"
+      ],
+      "rows": [
+       [
+        "Container fill",
+        "widget/bg",
+        "Card surface, same as the other data viz widgets"
+       ],
+       [
+        "Container stroke",
+        "border/subtle",
+        "1px hairline"
+       ],
+       [
+        "Container radius",
+        "radius/xl",
+        "12px"
+       ],
+       [
+        "State tile",
+        "chart/series-1",
+        "Five steps: 18, 38, 58, 78 and 100% opacity"
+       ],
+       [
+        "No data tile",
+        "chart/track",
+        "Alias widget/track"
+       ],
+       [
+        "Legend label",
+        "chart/label-text",
+        "Open Sans Regular 11"
+       ],
+       [
+        "Title, Value",
+        "text/primary",
+        "Open Sans SemiBold 14, Bold 28"
+       ],
+       [
+        "Axis label, Description",
+        "text/chart-label",
+        "Open Sans Regular 11 and 12"
+       ],
+       [
+        "Trend",
+        "status/success",
+        "Open Sans SemiBold 12"
+       ],
+       [
+        "Padding, gaps",
+        "spacing/5 to spacing/7, spacing/2 to spacing/4",
+        "16 or 24px padding; 4, 8, 12, 16, 20px gaps"
+       ]
+      ]
+     },
+     {
+      "type": "text",
+      "text": "Every color is an existing Semantic / Colors token, so Light, Dark and High Contrast resolve through the modes with no new hex values."
+     }
+    ]
+   },
+   {
+    "nodeId": "4794:2762",
+    "number": "05",
+    "heading": "Accessibility contract",
+    "blocks": [
+     {
+      "type": "checklist",
+      "items": [
+       "The chart has a text equivalent: role=\"img\" with an aria-label that states the shape of the data, and a list or table of the values nearby.",
+       "Steps differ by lightness, the legend names both ends, and no data has its own key.",
+       "Marks meet 3:1 against the card surface in Light, Dark and High Contrast.",
+       "Trend text carries its sign (+ or -), not just color.",
+       "Not interactive. If marks become links or filters, add focus rings from focus/ring and a keyboard order."
+      ]
+     }
+    ]
+   },
+   {
+    "nodeId": "4794:2772",
+    "number": "06",
+    "heading": "Responsive / content rules",
+    "blocks": [
+     {
+      "type": "text",
+      "text": "Pick the size by container width: Small and Vertical small under 360px, Medium and Large at 360 to 600px, XL above 720px. Keep titles to three words and values to one figure with its unit."
+     }
+    ]
+   }
+  ]
+ },
+ "live-line-chart": {
+  "nodeId": "4794:2900",
+  "title": "Live line chart",
+  "category": "NORTHSTAR DS / COMPONENT SPECIFICATION · 64",
+  "revision": "Reviewed 22 Nov 2026",
+  "summary": "A data visualization card that shows the last 60 seconds of a value that updates once a second. Built natively for NorthStar; the chart type comes from the Bklit UI list and no code was imported. Five sizes, three component properties, every fill bound to Semantic / Colors.",
+  "meta": {
+   "Review status": "Built 22 Nov 2026 from js/charts.js, not yet source-reviewed",
+   "Parity status": "Docs site renders the same data as SVG",
+   "Evidence boundary": "Figma inspection, not runtime or AT testing"
+  },
+  "sections": [
+   {
+    "nodeId": "4794:2916",
+    "number": "01",
+    "heading": "Purpose / when not to use",
+    "blocks": [
+     {
+      "type": "note",
+      "heading": "USE",
+      "text": "A value people watch as it changes, such as requests per second."
+     },
+     {
+      "type": "note",
+      "heading": "DO NOT USE",
+      "text": "History longer than a few minutes (use Line chart), or values that update less than once a minute."
+     }
+    ]
+   },
+   {
+    "nodeId": "4794:2927",
+    "number": "02",
+    "heading": "Visual anatomy",
+    "blocks": [
+     {
+      "type": "text",
+      "text": "1 · Container: widget/bg fill, border/subtle stroke, radius/xl. 2 · Header: Title, Value with Trend, Description, optional Icon. 3 · Plot: a 2px chart/series-1 line over a 12% area, a dot with a 20% halo on the newest point; gridlines in widget/grid. On the docs site the line moves one step a second and the card has a Pause button."
+     },
+     {
+      "type": "example",
+      "label": "Chart / Live line",
+      "description": "Live line instance, Size=Medium, Value '1,284/s', Title 'Requests', Show icon=false."
+     },
+     {
+      "type": "text",
+      "text": "Sizes: Small 330 wide (header left, mini plot right, no axes) · Vertical small 192 wide, no axes · Medium 375 wide with axes and labels · Large 375 wide with a divider and two-KPI summary · XL 800 wide, three KPIs."
+     }
+    ]
+   },
+   {
+    "nodeId": "4794:2934",
+    "number": "03",
+    "heading": "Actual Figma API / defaults",
+    "blocks": [
+     {
+      "type": "text",
+      "text": "Chart / Live line · set 4792:1711 · page \"Live line chart\" under DATA VIZ."
+     },
+     {
+      "type": "table",
+      "columns": [
+       "Property",
+       "Type",
+       "Default",
+       "Notes"
+      ],
+      "rows": [
+       [
+        "Size",
+        "VARIANT",
+        "Small",
+        "Small, Vertical small, Medium, Large, XL. Medium is the recommended default."
+       ],
+       [
+        "Title",
+        "TEXT",
+        "Requests",
+        "Binds to the header title. In XL it binds to the first KPI title."
+       ],
+       [
+        "Value",
+        "TEXT",
+        "1,284/s",
+        "Binds to the headline figure. In Large it binds to the first summary figure."
+       ],
+       [
+        "Show icon",
+        "BOOLEAN",
+        "false",
+        "Off by default. Turn it on in Medium or XL; Small keeps text and plot only."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "nodeId": "4794:2965",
+    "number": "04",
+    "heading": "Current bindings / semantic mapping",
+    "blocks": [
+     {
+      "type": "table",
+      "columns": [
+       "Layer",
+       "Token",
+       "Role"
+      ],
+      "rows": [
+       [
+        "Container fill",
+        "widget/bg",
+        "Card surface, same as the other data viz widgets"
+       ],
+       [
+        "Container stroke",
+        "border/subtle",
+        "1px hairline"
+       ],
+       [
+        "Container radius",
+        "radius/xl",
+        "12px"
+       ],
+       [
+        "Line and area",
+        "chart/series-1",
+        "2px line, 12% area"
+       ],
+       [
+        "Newest point and halo",
+        "chart/series-1",
+        "4px dot, 8px halo at 20%"
+       ],
+       [
+        "Gridline",
+        "widget/grid",
+        "1px"
+       ],
+       [
+        "Title, Value",
+        "text/primary",
+        "Open Sans SemiBold 14, Bold 28"
+       ],
+       [
+        "Axis label, Description",
+        "text/chart-label",
+        "Open Sans Regular 11 and 12"
+       ],
+       [
+        "Trend",
+        "status/success",
+        "Open Sans SemiBold 12"
+       ],
+       [
+        "Padding, gaps",
+        "spacing/5 to spacing/7, spacing/2 to spacing/4",
+        "16 or 24px padding; 4, 8, 12, 16, 20px gaps"
+       ]
+      ]
+     },
+     {
+      "type": "text",
+      "text": "Every color is an existing Semantic / Colors token, so Light, Dark and High Contrast resolve through the modes with no new hex values."
+     }
+    ]
+   },
+   {
+    "nodeId": "4794:3015",
+    "number": "05",
+    "heading": "Accessibility contract",
+    "blocks": [
+     {
+      "type": "checklist",
+      "items": [
+       "The chart has a text equivalent: role=\"img\" with an aria-label that states the shape of the data, and a list or table of the values nearby.",
+       "Series are told apart by position, label or shape, not color alone.",
+       "Marks meet 3:1 against the card surface in Light, Dark and High Contrast.",
+       "Trend text carries its sign (+ or -), not just color.",
+       "The docs site updates once a second and has a Pause button; Small and Vertical small never update. The Figma set is a still frame."
+      ]
+     }
+    ]
+   },
+   {
+    "nodeId": "4794:3025",
+    "number": "06",
+    "heading": "Responsive / content rules",
+    "blocks": [
+     {
+      "type": "text",
+      "text": "Pick the size by container width: Small and Vertical small under 360px, Medium and Large at 360 to 600px, XL above 720px. Keep titles to three words and values to one figure with its unit. Small and Vertical small are still frames."
+     }
+    ]
+   }
+  ]
+ },
+ "annotated-line-chart": {
+  "nodeId": "4794:3109",
+  "title": "Annotated line chart",
+  "category": "NORTHSTAR DS / COMPONENT SPECIFICATION · 65",
+  "revision": "Reviewed 22 Nov 2026",
+  "summary": "A data visualization card that shows a daily value with the context around it: weekends, a goal range, a deadline, a peak and a projection. Built natively for NorthStar; the chart type comes from the Bklit UI list and no code was imported. Five sizes, three component properties, every fill bound to Semantic / Colors.",
+  "meta": {
+   "Review status": "Built 22 Nov 2026 from js/charts.js, not yet source-reviewed",
+   "Parity status": "Docs site renders the same data as SVG",
+   "Evidence boundary": "Figma inspection, not runtime or AT testing"
+  },
+  "sections": [
+   {
+    "nodeId": "4794:3125",
+    "number": "01",
+    "heading": "Purpose / when not to use",
+    "blocks": [
+     {
+      "type": "note",
+      "heading": "USE",
+      "text": "A line that needs its context drawn on the plot."
+     },
+     {
+      "type": "note",
+      "heading": "DO NOT USE",
+      "text": "A plain trend with no context to mark (use Line chart)."
+     }
+    ]
+   },
+   {
+    "nodeId": "4794:3136",
+    "number": "02",
+    "heading": "Visual anatomy",
+    "blocks": [
+     {
+      "type": "text",
+      "text": "1 · Container: widget/bg fill, border/subtle stroke, radius/xl. 2 · Header: Title, Value with Trend, Description, optional Icon. 3 · Plot: a 2px chart/series-1 line; weekends as widget/band spans; a goal band in chart/series-2 at 14%; a dashed chart/target deadline line; a marker ring on the peak; a dashed projection to day 14. XL adds a trend line."
+     },
+     {
+      "type": "example",
+      "label": "Chart / Annotated line",
+      "description": "Annotated line instance, Size=Medium, Value '1,920', Title 'Signups', Show icon=false."
+     },
+     {
+      "type": "text",
+      "text": "Sizes: Small 330 wide (header left, mini plot right, no axes) · Vertical small 192 wide, no axes · Medium 375 wide with axes and labels · Large 375 wide with a divider and two-KPI summary · XL 800 wide, three KPIs."
+     }
+    ]
+   },
+   {
+    "nodeId": "4794:3143",
+    "number": "03",
+    "heading": "Actual Figma API / defaults",
+    "blocks": [
+     {
+      "type": "text",
+      "text": "Chart / Annotated line · set 4792:1980 · page \"Annotated line chart\" under DATA VIZ."
+     },
+     {
+      "type": "table",
+      "columns": [
+       "Property",
+       "Type",
+       "Default",
+       "Notes"
+      ],
+      "rows": [
+       [
+        "Size",
+        "VARIANT",
+        "Small",
+        "Small, Vertical small, Medium, Large, XL. Medium is the recommended default."
+       ],
+       [
+        "Title",
+        "TEXT",
+        "Signups",
+        "Binds to the header title. In XL it binds to the first KPI title."
+       ],
+       [
+        "Value",
+        "TEXT",
+        "1,920",
+        "Binds to the headline figure. In Large it binds to the first summary figure."
+       ],
+       [
+        "Show icon",
+        "BOOLEAN",
+        "false",
+        "Off by default. Turn it on in Medium or XL; Small keeps text and plot only."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "nodeId": "4794:3174",
+    "number": "04",
+    "heading": "Current bindings / semantic mapping",
+    "blocks": [
+     {
+      "type": "table",
+      "columns": [
+       "Layer",
+       "Token",
+       "Role"
+      ],
+      "rows": [
+       [
+        "Container fill",
+        "widget/bg",
+        "Card surface, same as the other data viz widgets"
+       ],
+       [
+        "Container stroke",
+        "border/subtle",
+        "1px hairline"
+       ],
+       [
+        "Container radius",
+        "radius/xl",
+        "12px"
+       ],
+       [
+        "Signups line, projection, marker",
+        "chart/series-1",
+        "2px; the projection is dashed 5 5"
+       ],
+       [
+        "Goal band",
+        "chart/series-2",
+        "14% opacity"
+       ],
+       [
+        "Deadline, trend line",
+        "chart/target",
+        "1.5px; the deadline is dashed 3 3"
+       ],
+       [
+        "Title, Value",
+        "text/primary",
+        "Open Sans SemiBold 14, Bold 28"
+       ],
+       [
+        "Axis label, Description",
+        "text/chart-label",
+        "Open Sans Regular 11 and 12"
+       ],
+       [
+        "Trend",
+        "status/success",
+        "Open Sans SemiBold 12"
+       ],
+       [
+        "Padding, gaps",
+        "spacing/5 to spacing/7, spacing/2 to spacing/4",
+        "16 or 24px padding; 4, 8, 12, 16, 20px gaps"
+       ]
+      ]
+     },
+     {
+      "type": "text",
+      "text": "Every color is an existing Semantic / Colors token, so Light, Dark and High Contrast resolve through the modes with no new hex values."
+     }
+    ]
+   },
+   {
+    "nodeId": "4794:3224",
+    "number": "05",
+    "heading": "Accessibility contract",
+    "blocks": [
+     {
+      "type": "checklist",
+      "items": [
+       "The chart has a text equivalent: role=\"img\" with an aria-label that states the shape of the data, and a list or table of the values nearby.",
+       "Dashed always means not measured: the deadline and the projection.",
+       "Marks meet 3:1 against the card surface in Light, Dark and High Contrast.",
+       "Trend text carries its sign (+ or -), not just color.",
+       "Not interactive. If marks become links or filters, add focus rings from focus/ring and a keyboard order."
+      ]
+     }
+    ]
+   },
+   {
+    "nodeId": "4794:3234",
+    "number": "06",
+    "heading": "Responsive / content rules",
+    "blocks": [
+     {
+      "type": "text",
+      "text": "Pick the size by container width: Small and Vertical small under 360px, Medium and Large at 360 to 600px, XL above 720px. Keep titles to three words and values to one figure with its unit."
+     }
+    ]
+   }
+  ]
+ },
+ "brush-chart": {
+  "nodeId": "4794:3325",
+  "title": "Brush chart",
+  "category": "NORTHSTAR DS / COMPONENT SPECIFICATION · 66",
+  "revision": "Reviewed 22 Nov 2026",
+  "summary": "A data visualization card that lets a window on an overview strip pick the range shown in the main plot. Built natively for NorthStar; the chart type comes from the Bklit UI list and no code was imported. Five sizes, three component properties, every fill bound to Semantic / Colors.",
+  "meta": {
+   "Review status": "Built 22 Nov 2026 from js/charts.js, not yet source-reviewed",
+   "Parity status": "Docs site renders the same data as SVG",
+   "Evidence boundary": "Figma inspection, not runtime or AT testing"
+  },
+  "sections": [
+   {
+    "nodeId": "4794:3341",
+    "number": "01",
+    "heading": "Purpose / when not to use",
+    "blocks": [
+     {
+      "type": "note",
+      "heading": "USE",
+      "text": "A long series where people choose the range to read."
+     },
+     {
+      "type": "note",
+      "heading": "DO NOT USE",
+      "text": "A short series that fits the plot (use Line chart)."
+     }
+    ]
+   },
+   {
+    "nodeId": "4794:3352",
+    "number": "02",
+    "heading": "Visual anatomy",
+    "blocks": [
+     {
+      "type": "text",
+      "text": "1 · Container: widget/bg fill, border/subtle stroke, radius/xl. 2 · Header: Title, Value with Trend, Description, optional Icon. 3 · Plot: the focus line in 2px chart/series-1 over a 12% area; below it an overview strip on widget/band with the full series, a brush window in chart/series-1 at 14% with a 1.5px stroke and two 6px handles."
+     },
+     {
+      "type": "example",
+      "label": "Chart / Brush",
+      "description": "Brush instance, Size=Medium, Value '18.6k', Title 'Throughput', Show icon=false."
+     },
+     {
+      "type": "text",
+      "text": "Sizes: Small 330 wide (header left, mini plot right, no axes) · Vertical small 192 wide, no axes · Medium 375 wide with axes and labels · Large 375 wide with a divider and two-KPI summary · XL 800 wide, three KPIs."
+     }
+    ]
+   },
+   {
+    "nodeId": "4794:3359",
+    "number": "03",
+    "heading": "Actual Figma API / defaults",
+    "blocks": [
+     {
+      "type": "text",
+      "text": "Chart / Brush · set 4792:2250 · page \"Brush chart\" under DATA VIZ."
+     },
+     {
+      "type": "table",
+      "columns": [
+       "Property",
+       "Type",
+       "Default",
+       "Notes"
+      ],
+      "rows": [
+       [
+        "Size",
+        "VARIANT",
+        "Small",
+        "Small, Vertical small, Medium, Large, XL. Medium is the recommended default."
+       ],
+       [
+        "Title",
+        "TEXT",
+        "Throughput",
+        "Binds to the header title. In XL it binds to the first KPI title."
+       ],
+       [
+        "Value",
+        "TEXT",
+        "18.6k",
+        "Binds to the headline figure. In Large it binds to the first summary figure."
+       ],
+       [
+        "Show icon",
+        "BOOLEAN",
+        "false",
+        "Off by default. Turn it on in Medium or XL; Small keeps text and plot only."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "nodeId": "4794:3390",
+    "number": "04",
+    "heading": "Current bindings / semantic mapping",
+    "blocks": [
+     {
+      "type": "table",
+      "columns": [
+       "Layer",
+       "Token",
+       "Role"
+      ],
+      "rows": [
+       [
+        "Container fill",
+        "widget/bg",
+        "Card surface, same as the other data viz widgets"
+       ],
+       [
+        "Container stroke",
+        "border/subtle",
+        "1px hairline"
+       ],
+       [
+        "Container radius",
+        "radius/xl",
+        "12px"
+       ],
+       [
+        "Focus line, overview line, window, handles",
+        "chart/series-1",
+        "2px focus line; window at 14% with a 1.5px stroke"
+       ],
+       [
+        "Overview strip",
+        "widget/band",
+        "4px radius"
+       ],
+       [
+        "Gridline",
+        "widget/grid",
+        "1px"
+       ],
+       [
+        "Title, Value",
+        "text/primary",
+        "Open Sans SemiBold 14, Bold 28"
+       ],
+       [
+        "Axis label, Description",
+        "text/chart-label",
+        "Open Sans Regular 11 and 12"
+       ],
+       [
+        "Trend",
+        "status/success",
+        "Open Sans SemiBold 12"
+       ],
+       [
+        "Padding, gaps",
+        "spacing/5 to spacing/7, spacing/2 to spacing/4",
+        "16 or 24px padding; 4, 8, 12, 16, 20px gaps"
+       ]
+      ]
+     },
+     {
+      "type": "text",
+      "text": "Every color is an existing Semantic / Colors token, so Light, Dark and High Contrast resolve through the modes with no new hex values."
+     }
+    ]
+   },
+   {
+    "nodeId": "4794:3440",
+    "number": "05",
+    "heading": "Accessibility contract",
+    "blocks": [
+     {
+      "type": "checklist",
+      "items": [
+       "The chart has a text equivalent: role=\"img\" with an aria-label that states the shape of the data, and a list or table of the values nearby.",
+       "Series are told apart by position, label or shape, not color alone.",
+       "Marks meet 3:1 against the card surface in Light, Dark and High Contrast.",
+       "Trend text carries its sign (+ or -), not just color.",
+       "The plot is a range slider: Left and Right move the window, Shift with Left or Right resizes it. The focus ring comes from focus/ring."
+      ]
+     }
+    ]
+   },
+   {
+    "nodeId": "4794:3450",
+    "number": "06",
+    "heading": "Responsive / content rules",
+    "blocks": [
+     {
+      "type": "text",
+      "text": "Pick the size by container width: Small and Vertical small under 360px, Medium and Large at 360 to 600px, XL above 720px. Keep titles to three words and values to one figure with its unit. Small and Vertical small keep the overview strip without axis labels."
      }
     ]
    }

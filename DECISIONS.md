@@ -167,3 +167,79 @@ Each entry: the problem, options rejected and why, what was tested, what shipped
 **Design.** Found while building: themes hang off `:root`, so a second theme on part of a page needs every token written onto it (the scope helper does this); the tile sheen is heavy on pale tiles, so light packs set it to 5 percent; Besley draws its tabular zero light, so display numerals do not ask for tabular figures. Proposed tokens waiting for a yes: `--ns-font-display`, `--ns-type-display-weight`, `--ns-type-display-tracking`.
 
 **Ship.** Not committed, pushed or deployed. Lives in the `brand-module` worktree. Waiting on the direction pick.
+
+## 2026-11-22 · Audit fixes (code side)
+
+**Define.** An audit measured the system against `design-rules.md` and against the live Figma variables. Values matched Figma, but the code broke some of its own rules and two lints had blind spots. This pass fixes what the rules already decide. Anything that needs a new token or a design choice is listed under Design and left alone.
+
+**Build.**
+- High Contrast block: 55 raw hex values now alias the primitive they equal (no value change), the same way Dark and Light do.
+- `status-info` in High Contrast is `blue-300` (5.45:1 on the background; `blue-500` was 2.95:1). Dark made the same move earlier.
+- `viz-1` in Light is `teal-700`, the same as `chart-series-1` (3.24:1 on a white tile; `teal-600` was 2.96:1).
+- Dark `elevation-04` lost its 40px blue glow (rule: no glow, no colored shadows).
+- `widget-radius`, `chart-bar-radius`, `widget-pad` and `type-chart-title-size` alias the token they equal (no value change).
+- Slider: Firefox gets the focus ring and the same 16px thumb as WebKit.
+- Dropdown trigger height is `density-control` (40px, was a fixed 42px). Pagination and the small input use `density-control-sm`, so they follow compact density.
+- 37 px sizes inside the `font` shorthand now use `--ns-type-*-size` (and the matching line token where the pair is a token pair). No value change.
+- The five `--ns-gradient-*` tokens are marked deprecated for new work in the agent files (docs-site decoration only).
+
+**Test.** `tools/style-lint.mjs` now reads px sizes inside the `font` shorthand; it also checks weight 800, raw z-index and raw durations; one fluid docs heading is listed in `tokens/style-allow.json`. `tools/token-drift.mjs` now also compares font weights, letter spacing, opacity and layout. The snapshot `tokens/figma-variables.json` was refreshed from a full live dump (222 variables; it had 197). Token lint baseline lowered from 194 to 146.
+
+**Design.** The owner then said to settle the open items for the good of the system (2026-11-22):
+- **Weight.** 800 is the display weight: `h1`, `h2`, KPI values and dashboard numerals, 24px and up. Four uses below 24px dropped to 700. The lint enforces it.
+- **Radius.** Controls use `radius-sm`, as the rule said: button, combobox, stepper and segmented moved from `radius-md`. A segmented button steps down to `radius-xs`.
+- **Fields.** One recipe (borderless `field-bg`, decided 2026-10): combobox and stepper now match the input. High Contrast draws the field edge.
+- **Disabled.** Two recipes by kind, written into the rules: actions recolor, fields and selection controls fade. The dropdown trigger now matches the button.
+- **New tokens (19, count 270 to 289).** `z-tooltip` to `z-modal` (7, the values already in use), `duration-delay` and three `duration-loop*` (typing dots moved from 1.2s to the 1.4s loop), `type-heading1-size` and `-line` (32/40, the Figma Heading / H1), a numeral scale `type-numeral-mega` to `-md` (5), `density-control-lg` (48px, 40px compact).
+- **Sizes snapped to the scale.** 26px to `h5`, 18px to `h6`, 15px to `body2`.
+- **Chart colors.** Dark `viz-4` is `blue-400` and `viz-7` is `persian-400`, the move `chart-series-2` and `-4` already made. Light `viz-3` and `viz-5` stay as they are: see Rejected.
+- **High Contrast.** `interactive-primary` is `blue-400` (3.8:1, was 2.95:1); `background-shell` and `field-bg` are black like the other surfaces.
+
+**Rejected.**
+- Darker Light values for `viz-3` (`yellow-800`) and `viz-5` (`green-700`): tried and reverted. Both tokens also fill color-block tiles under dark text, and the darker fills dropped that text to 3.2:1 and 3.75:1 on 18 dashboard elements. As chart marks on a white tile they are still 1.95:1 and 1.32:1; fixing that needs separate mark tones, not a darker fill.
+- Removing duplicate tokens (`border-subtle-01`, `text-accent`, `font-ui`): shipped names are never removed. `font-ui` is marked deprecated in the agent files.
+- Deriving the status tints from each theme's status color: the light tints use the brighter hue on purpose; a dark hue at low alpha turns muddy.
+- Tokens for off-scale spacing in the dashboards (6, 18, 22, 38px): snapping them moves 24 layouts. The lint baseline tracks them.
+- A border on fields in Dark and Light: the borderless field is an earlier decision. Its edge is below 3:1 against the surface; that stays an open accessibility item.
+
+**Ship.** On branch `audit-fixes`, not merged, pushed or deployed. Published 2026-11-22 (main db8510e). Synced to Figma the same day on the owner's word: the seven changed values now alias their primitives, 18 new variables were added (z-index, loop durations, heading1 and the numeral sizes; `density-control-lg` stays code-only like the other density tokens), Heading / H1 is linked to `heading1`, and six sets were edited in place: Button, Icon button, Combobox, Number stepper, Segmented control and Dropdown trigger. Before the sync those sets used 8px or 6px corners in Figma; none of the checks compares component radius. The snapshot was refreshed and checked against the live file by hash, so `tokens/drift-allow.json` is back to the spacing notes only. Not synced: the weight changes on four small labels and the Figma Elevation styles, which match neither theme.
+
+## 2026-11-22 · Component drift check and the rest of the Figma findings
+
+**Define.** The audit sync showed that six Figma sets had 8px or 6px corners while code had 6px, and every check passed, because the checks compared variables and never the components that use them. The remaining Figma findings were also open: variables without descriptions and Elevation styles that matched neither theme.
+
+**Build.**
+- `tools/component-drift.mjs` renders each control from `tokens/component-map.json` with the shipped CSS in headless Chrome and compares radius, height, fill and border with a Figma snapshot, `tokens/figma-components.json`. It also flags a Figma fill that is a raw color or a primitive, and a typed radius. `--figma-script` prints the read-only script that refreshes the snapshot through the Figma MCP. 19 controls are mapped: button sizes and hierarchies, icon button, text input sizes, combobox, number stepper, segmented control, dropdown trigger, and three disabled states.
+- It runs in `check-all` and in the pre-commit hook when `css/tokens.css`, `css/components.css` or the map changes.
+- The check found more than the audit had: the secondary button (Figma had a bordered surface fill), a 36px Medium input, a 32px combobox, a 42px segmented control, dropdown triggers filled with a primitive, and disabled buttons at reduced opacity. All were fixed in Figma, in place.
+- Fields were missing `box-sizing: border-box`, so on a page without the docs site's reset an input was 42px tall and wider than its container. Fixed in `css/components.css`; the docs site is unchanged.
+
+**Design.**
+- Text input has three sizes that match the button: Small 32px, Medium 40px (the default), Large 48px. Medium was 36px in both Figma and code, smaller than the default it was named after.
+- `border/default` gained the frame fill scope in Figma, because the code uses it as the disabled fill.
+- Elevation in Figma: `Elevation/01` to `/04` hold the dark values and `Elevation/Light/01` to `/04` the light ones, each a shadow plus a 1px ring bound to the border variable. An effect style cannot change with the variable mode, and a mode-aware version would need eight new tokens.
+- All 114 variables without a description now have one.
+
+**Rejected.** Removing the `_Legacy` paint styles and `_Archive` text styles: the leading underscore already hides them from publishing, and the rule is to archive, never delete.
+
+**Test.** Component drift: 19 controls, no differences. Token drift: tokens match Figma.
+
+**Ship.** Published 2026-11-22. The spec pass followed the same day: 36 annotation texts were edited in place in seven Figma spec frames (Button, Icon button, Text input, Combobox, Number stepper, Segmented control, Dropdown). Combobox, Icon button, Number stepper and Segmented control were then re-extracted with `tools/figma-spec-extract.mjs`; a dry run showed only the edited strings changed. Button, Text input and Dropdown are curated entries the extractor would flatten, so `js/specs.js` was edited for them directly, and the Button state tables were rewritten from the live set (they still listed a purple pressed fill, Inter and 38px heights). In Figma, disabled fields (Text input, Combobox, Number stepper) now bind opacity to `opacity/disabled`; they were 70% and 45%. Not touched: the Text input bindings row that still lists primitives for placeholder and text colors, and Icon button's secondary hierarchy, which no check compares yet.
+
+## 2026-11-22 · Seven charts synced to Figma; chart builder fixed
+
+**Define.** Area, Composed, Profit and loss, Choropleth, Live line, Annotated line and Brush existed in code since 2026-11-16 with no Figma set and no spec frame, so the online Figma check failed. The stored builder (`nslib/lib` in the file's shared plugin data) could not draw dashed strokes or the overlay helpers these charts use.
+
+**Build.**
+- Builder: added the overlay helpers from `js/charts.js` (span, band, rule, deadline, trend, projection, marker), dashed strokes (`da`), and round-ended arcs drawn as a stroked centre line, as the site does.
+- The seven definitions were appended to `nslib/defs` as the exact source text (same length and hash as lines 371 to 532 of `js/charts.js`), then seven sets were built with `buildSet`, one page each after "Bubble chart": 4792:216, 4792:506, 4792:807, 4792:1292, 4792:1711, 4792:1980, 4792:2250. Each has five sizes, three properties, a description and a docs link.
+- Seven spec frames were made with the stored spec builder in slots 53 to 59 (numbers 60 to 66) and extracted into `js/specs.js`. Spec tabs: 66.
+
+**Test.** Before anything was written, each chart's drawing output for all five sizes was hashed in Figma and compared with the same hash from the code: 35 of 35 matched. The same check on the 21 older charts found three whose stored definition was older than the code (Bar, Funnel, Radial bar: round ends); they were replaced, and all 28 now match.
+
+**Design.**
+- Transparency is layer opacity, not paint opacity. A variable-bound paint loses its opacity inside an instance, so every chart instance showed solid fills (the Line chart spec specimen had a solid area). A mark with a transparent fill and a stroke is drawn as two layers. All 28 sets were redrawn in place with the stored updater; set and variant ids are unchanged.
+- The Figma sets for Live line and Brush are still frames. The Pause button and the range slider live in code.
+
+**Ship.** The online Figma check passes for the first time since the charts were added: 65 components, 66 spec tabs, no drift and no sync gaps.
+
