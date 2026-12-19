@@ -243,3 +243,23 @@ Each entry: the problem, options rejected and why, what was tested, what shipped
 
 **Ship.** The online Figma check passes for the first time since the charts were added: 65 components, 66 spec tabs, no drift and no sync gaps.
 
+
+## 2026-12-18 · Brands: multi-brand packs built into the system
+
+**Define.** The owner asked for NorthStar to work as a multi-brand company template: the logo swaps easily, the color theme changes per business, and the structure (components, charts, dials, layouts) holds. He chose: build on the 2026-11-20 pack work, keep Easting and add one new invented brand, swap logo plus color plus display face, and mirror it in Figma as variable modes with an example page.
+
+**Build.** `js/brands.js` (packs, the OKLCH generator, the logo slot, `NS.brand.set`), `tools/brand-build.mjs` (writes `css/brands.css` and `tokens/brands.json`), on and off buttons on the Brands page, a turn-off button in the header only while a brand is on (`?brand=` and a remembered choice), a Foundations / Brands page, and the 24 dashboard layouts load the brand files and take `?brand=`. Pellory is the new invented brand (health benefits; raspberry, teal and periwinkle seeds; Red Hat Display; a two-part P mark). One new token: `--ns-font-display`, default `var(--ns-font-sans)`; the 19 weight-800 display rules now read it. Token count 289 to 290.
+
+**Rejected.**
+- Generating colors in the browser at run time: a static file can be linted, read by an agent page with one attribute, and synced to Figma from the same values.
+- Brand values for High Contrast: that theme exists for access and stays one set.
+- The three display tokens proposed on 2026-11-20 (face, weight, tracking): one token (the face) does the job; weight and tracking stay as shipped.
+- New color token names per brand: a pack re-values the existing roles.
+
+**Test.** `tools/brand-build.mjs`: 14 of 14 contrast pairs pass for Easting and Pellory in Dark and Light. `check-all`: token lint, style lint, token drift, component drift, behavior, accessibility, visual (no pixel change with no brand set), templates and parity pass. Counts fails on one line on purpose until publish: the case study on the live site says 289 tokens. Looked at in a browser: docs and a dashboard layout in each brand, no script errors.
+
+**Design.** Known limits: the home hero rays and a few dashboard page styles use palette colors directly, so they keep NorthStar blue or teal under another brand; docs copy still says NorthStar. The names Easting and Pellory were not checked against registered marks.
+
+**Ship.** Committed on branch `brand-module`. Not merged, pushed or deployed.
+
+**Changed the same day.** The owner said the brands must not be the main feature: NorthStar is the look, the others are extras to turn on and off. The always-visible header menu was removed (it also caused sideways scroll at 1280px).
