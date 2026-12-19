@@ -17,6 +17,7 @@ The main rules file. Read it first. Code is the source of truth; Figma is synced
 - NorthStar is the system; brands are optional extras, off by default. Turn one on with `data-brand="<id>"` on `<html>` and off by removing it. Draw the logo only with `NS.logoSvg` and `NS.wordmarkSvg`, which follow the brand.
 - Display type (weight 800) uses `--ns-font-display`. A pack may set it; body text stays Open Sans in every brand.
 - Layout, spacing, radius, components and chart structure never change per brand.
+- In Figma a brand is a mode pair in Semantic / Colors (`<Brand> Dark`, `<Brand> Light`) plus a variant of the Logo set. `tools/token-drift.mjs` compares those modes with `css/brands.css`, so after changing a pack: rebuild, update the Figma modes, refresh the snapshot.
 
 ## Token tiers
 
