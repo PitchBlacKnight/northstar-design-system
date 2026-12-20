@@ -366,9 +366,24 @@ ${h2("Callable assets")}<p>Name an asset in a command to keep sample content con
     )}${h2("Mechanics")}${table(["Rule", "How to apply it"], MECHANICS)}`,
   };
 
+  /* ---------- The five layers ---------- */
+  NS.PAGES["getting-started/layers"] = {
+    title: "The five layers",
+    status: "New",
+    lede: "NorthStar is built in five layers. Each layer uses only the layers under it. The lower the layer, the stricter the rules, and the more freedom the layer above gets.",
+    body: () => `${h2("The layers")}${table(["Layer", "What it is", "In NorthStar", "Who owns it"], [
+      ['<a href="#/foundations"><strong>1. Tokens</strong></a>', "Named values: color roles, space, type, radius, motion", `${NS.allTokens().length} tokens. ${NS.TOKEN_ROLES.length} are everyday roles; the rest are states, scales and primitives`, "The system team"],
+      ['<a href="#/components"><strong>2. Base components</strong></a>', "One job each: a button, a field, a table, a chart", `${NS.COMPONENTS.length} components`, "The system team"],
+      ['<a href="#/patterns/forms"><strong>3. Patterns</strong></a>', "A repeatable answer to a common task, made of components", "Forms, modal dialogs, table views, search and filter, loading, empty states, errors", "The system team writes them. Product teams propose them"],
+      ['<a href="#/graphics"><strong>4. Sections</strong></a>', "A named part of a page with one purpose", `${NS.FAMILIES.length} section families, named by purpose: Trend over time, Ranked categories, Service health`, "Product teams, from the shared set"],
+      ['<a href="#/floorplans"><strong>5. Layouts</strong></a>', "A whole page: where sections go and how they resize", "Floorplans and dashboards", "Product teams"],
+    ])}${h2("The rules between layers")}<ul><li><strong>Tokens.</strong> A product screen uses roles, never a raw value or a primitive. The evaluator rejects both.</li><li><strong>Base components.</strong> Styled with roles only. No component reaches for a primitive.</li><li><strong>Patterns and sections.</strong> Built from base components and the layout classes. No new CSS.</li><li><strong>Layouts.</strong> Arrange sections. They do not restyle them.</li><li><strong>Brands.</strong> A brand changes the logo, the color seeds and the display typeface. It never changes a layer above tokens.</li></ul>${h2("How to name a section")}<p>Name a section by what it is for, not by what it is made of. "Filters" tells a team where to look. "Toolbar with three selects" does not. The same rule renamed NorthStar's widget families: "Circle charts" became "Progress to goal".</p>`,
+  };
+
   /* ---------- Navigation ---------- */
   const group = (name) => NS.NAV.find((g) => g.group === name);
   group("Getting started").items.push(
+    ["getting-started/layers", "The five layers", "New"],
     ["getting-started/agent-guide", "AI agent guide", "New"],
     ["getting-started/element-reference", "Element reference"],
     ["getting-started/component-status", "Component status", "New"],

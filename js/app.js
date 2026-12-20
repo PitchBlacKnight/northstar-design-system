@@ -31,7 +31,17 @@
   };
 
   /* ---------- flat page order for prev/next + search ---------- */
-  const FLAT = NS.NAV.flatMap((g) => g.items.map(([path, label, tag]) => ({ path, label, tag, group: g.group })));
+  /* Five layers. The nav reads tokens, base components, patterns, sections, layouts, in that order.
+     Group keys stay as they were (other files look groups up by key); only the label shown changes.
+     Floorplans and dashboard layouts are one layer, so they share one group. */
+  (() => {
+    const find = (n) => NS.NAV.find((x) => x.group === n);
+    const fp = find("Floorplans"), dl = find("Dashboard layouts");
+    if (fp && dl) { fp.items[0][1] = "Floorplans"; dl.items[0][1] = "Dashboards"; fp.items.push(...dl.items); NS.NAV.splice(NS.NAV.indexOf(dl), 1); }
+    const label = { Foundations: "1. Tokens", Components: "2. Base components", Patterns: "3. Patterns", "Graphics framework": "4. Sections", Floorplans: "5. Layouts" };
+    NS.NAV.forEach((x) => (x.label = label[x.group] || x.group));
+  })();
+  const FLAT = NS.NAV.flatMap((g) => g.items.map(([path, label, tag]) => ({ path, label, tag, group: g.group, glabel: g.label })));
 
   /* ---------- section icons: 24px stroke icons, one per nav group ---------- */
   const ICON = {
@@ -80,7 +90,7 @@
   <a class="hdr__back hide-sm" href="../" title="Back to mikelrosenthal.com">← mikelrosenthal.com</a>
 </header>
 <div class="shell">
-  <nav class="side" id="side" aria-label="Documentation">${NS.NAV.map((g, gi) => `<div class="side__group" data-g="${gi}"><button class="side__head" aria-expanded="true"><span class="side__title">${NS.groupIcon(g.group)}${g.group}</span></button><ul class="side__list">${g.items.map(([p, l, tag]) => `<li><a href="#/${p}" data-path="${p}">${l}${tag ? `<span class="ns ns-tag ns-tag--sm ${tag === "New" ? "ns-tag--teal" : tag === "AI" ? "ns-tag--purple" : tag === "Live" ? "ns-tag--green" : "ns-tag--blue"}">${tag}</span>` : ""}</a></li>`).join("")}</ul></div>`).join("")}</nav>
+  <nav class="side" id="side" aria-label="Documentation">${NS.NAV.map((g, gi) => `<div class="side__group" data-g="${gi}"><button class="side__head" aria-expanded="true"><span class="side__title">${NS.groupIcon(g.group)}${g.label}</span></button><ul class="side__list">${g.items.map(([p, l, tag]) => `<li><a href="#/${p}" data-path="${p}">${l}${tag ? `<span class="ns ns-tag ns-tag--sm ${tag === "New" ? "ns-tag--teal" : tag === "AI" ? "ns-tag--purple" : tag === "Live" ? "ns-tag--green" : "ns-tag--blue"}">${tag}</span>` : ""}</a></li>`).join("")}</ul></div>`).join("")}</nav>
   <div class="main" id="main"><main class="content" id="main-content" tabindex="-1"></main><aside class="toc" id="toc" aria-label="On this page"></aside></div>
 </div>
 <div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Search"><div class="palette__box"><div class="palette__in">${NS.icon.search}<input id="pal-q" placeholder="Search pages, components, sections, tokens" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="pal-list"/><kbd>esc</kbd></div><ul class="palette__list" id="pal-list" role="listbox"></ul><div class="palette__foot"><span><kbd>↑</kbd> <kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>/</kbd> or <kbd>⌘K</kbd> search</span></div></div></div>`;
@@ -215,7 +225,7 @@
   let INDEX = null, sel = 0, results = [];
   function buildIndex() {
     const idx = [];
-    FLAT.forEach((f) => idx.push({ title: f.label, sub: f.group, href: "#/" + f.path, kind: f.group === "Components" && f.path !== "components" ? "Component" : "Page" }));
+    FLAT.forEach((f) => idx.push({ title: f.label, sub: f.glabel, href: "#/" + f.path, kind: f.group === "Components" && f.path !== "components" ? "Component" : "Page" }));
     NS.COMPONENTS.forEach((c) => { ["style", "code", "accessibility"].forEach((t) => idx.push({ title: `${c.name}: ${t}`, sub: c.desc, href: `#/components/${c.id}/${t}`, kind: "Tab", weak: true })); });
     Object.entries(NS.PAGES).forEach(([p, pg]) => { try { const tmp = document.createElement("div"); tmp.innerHTML = pg.body(); tmp.querySelectorAll("h2[id]").forEach((h) => idx.push({ title: h.childNodes[0].textContent, sub: pg.title, href: `#/${p}#${h.id}`, kind: "Section", weak: true })); } catch (e) {} });
     NS.allTokens().forEach((t) => idx.push({ title: t, sub: NS.tokenValue(t), copy: `var(${t})`, kind: "Token", weak: true }));
