@@ -440,7 +440,31 @@ ${h2("When to use")}<ul><li>Conversion or routing between two to four stages.</l
 
   /* COMMUNITY */
   P("community/contributing", { title: "Contributing", lede: "NorthStar grows through contributions from product teams. Here is how an idea becomes a component.", body: () => `${h2("Process")}<ol class="ns-steps" style="margin-bottom:32px"><li class="is-done"><b>Propose</b>Open an issue with the problem</li><li class="is-done"><b>Review</b>Weekly design system triage</li><li class="is-current"><b>Build</b>Figma + code together</li><li><b>Test</b>A11y and visual regression</li><li><b>Ship</b>Release notes</li></ol>${h2("Definition of done")}<ul><li>Figma component with variants bound to variables.</li><li>React and HTML/CSS implementations reading only tokens.</li><li>Docs page: Usage, Style, Code, Accessibility tabs.</li><li>Keyboard map and screen reader test notes.</li><li>Dark and light screenshots in the pull request.</li></ul>` });
-  P("community/governance", { title: "Governance", lede: "Who decides, how changes are versioned, and how breaking changes are handled.", body: () => `${h2("Versioning")}${table(["Change", "Version", "Notice"], [["Bug fix, docs", "Patch", "Release notes"], ["New component or token", "Minor", "Release notes + changelog"], ["Rename or removal", "Major", "One minor release of deprecation first"]])}${h2("Roles")}${table(["Role", "Responsibility"], [["Core team", "Roadmap, review, releases"], ["Contributors", "Proposals and pull requests"], ["Security board", "Reviews components that handle credentials or PII"]])}` });
+  P("community/governance", { title: "Governance", lede: "What has to pass before anything ships, what is still open, who owns it, and how changes are versioned.", body: () => `${h2("What guards the system")}<p>Two tools decide what ships. Both run on this repo, and both fail loudly.</p>${table(["Tool", "What it does", "When it runs"], [
+    ["<strong>The evaluator</strong><br/><code>tools/agent-check.mjs</code>", "Rejects markup that breaks the rules, whether a person or an AI agent wrote it: unknown <code>ns-</code> classes, raw colors, unknown tokens, primitive tokens in a product screen, raw fonts, and icon buttons with no accessible name.", "On every agent template, and on any file you point it at"],
+    ["<strong>The check runner</strong><br/><code>tools/check-all.mjs</code>", "Runs every check below and stops a commit when one fails.", "On every commit, for the files that changed. In full before a publish"],
+  ])}${h2("The checks")}${table(["Check", "What it catches"], [
+    ["Token lint", "Raw hex, raw spacing and raw font sizes in component styles"],
+    ["Style lint", "Breaks of the written style rules"],
+    ["Counts check", "A typed number in the docs that no longer matches the system"],
+    ["Token drift", "A token whose value differs between code and the Figma variables"],
+    ["Component drift", "A component whose measured styles differ from its Figma set"],
+    ["Fit probe", "Clipped text, overflow and targets that are too small"],
+    ["Behavior check", "Keyboard and ARIA behavior of interactive components"],
+    ["Accessibility check", "Text contrast and accessible names, in dark and light"],
+    ["Visual check", "Any pixel change against the approved pictures"],
+    ["React kit parity", "A React component that renders differently from its HTML twin"],
+    ["Chart check", "A chart whose drawing does not match its data"],
+    ["Evaluator on templates", "An agent template that breaks a rule"],
+  ])}${h2("Open findings")}<p>A check that passes with a known-issues list is not finished. Every open item is listed here with an owner and a next step. As of 2026-12-20:</p>${table(["Finding", "Where", "Owner", "Next step"], [
+    ["103 text contrast failures on dashboard layouts are on the accessibility check's known-issues list", "<code>tools/a11y-baseline.json</code>", "System lead", "Fix by layout, worst ratio first. Remove each entry as it is fixed"],
+    ["The docs site's own stylesheet uses raw hex values and primitive tokens", "<code>css/site.css</code>", "System lead", "Move each to a role. Then add the file to token lint"],
+    ["Token lint allows a small number of raw spacing values in component styles", "<code>tools/token-lint-baseline.json</code>", "System lead", "Replace each with a space token"],
+    ["Figma component sets do not use the brand display type variable", "Figma, component pages", "System lead", "Bind title text to <code>font/display</code>, in place"],
+    ["Figma-to-code token export is unfinished. Tokens go from code to Figma by hand", "Roadmap, Phase 1", "System lead", "Pick an export tool, then wire it to the drift check"],
+    ["The checks run on one machine, not in CI", "<code>tools/hooks</code>", "System lead", "Run the check runner in CI on every pull request"],
+    ["38 tokens are referenced nowhere in code", "<code>css/tokens.css</code>", "System lead", "Confirm each against Figma, then mark it deprecated"],
+  ])}${h2("Who owns what")}${table(["Layer", "Owner", "How a change gets in"], [["Tokens and base components", "The system team", "Proposal, review, release"], ["Patterns", "The system team writes them", "Product teams propose them from real screens"], ["Sections and layouts", "Product teams", "Built from the shared set. The evaluator checks them"]])}${h2("Versioning")}${table(["Change", "Version", "Notice"], [["Bug fix, docs", "Patch", "Release notes"], ["New component or token", "Minor", "Release notes + changelog"], ["Rename or removal", "Major", "One minor release of deprecation first"]])}${h2("Roles")}${table(["Role", "Responsibility"], [["Core team", "Roadmap, review, releases"], ["Contributors", "Proposals and pull requests"], ["Security board", "Reviews components that handle credentials or PII"]])}` });
   P("community/support", { title: "Support", lede: "Get help, report a bug, or request a component.", body: () => cards([{ title: "Slack", color: "teal", body: "#northstar-design-system for quick questions.", href: "#/community/support", go: "Join" }, { title: "GitHub issues", color: "purple", body: "Bugs and feature requests with a template.", href: "#/community/contributing", go: "Open issue" }, { title: "Office hours", color: "blue", body: "Thursdays 11:00 CT. Bring a screen, get a review.", href: "#/community/support", go: "Book" }]) });
 
   /* Token tiers. Roles are the short list people pick from; everything else is a state, a scale, a chart

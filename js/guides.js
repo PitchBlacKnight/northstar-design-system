@@ -40,7 +40,7 @@
       ['<a href="llms.txt"><code>llms.txt</code></a>', "Index of the files below, in the llms.txt convention"],
       ['<a href="agent/northstar.md"><code>agent/northstar.md</code></a>', "The rules on this page, every floorplan and pattern, the semantic tokens, and every component with its classes, markup, use and avoid rules, keyboard and accessibility notes"],
       ['<a href="agent/components.json"><code>agent/components.json</code></a>', "The component catalog as JSON: classes, variants with markup, tokens, props"],
-      ['<a href="agent/tokens.json"><code>agent/tokens.json</code></a>', "Every --ns- token with its dark and light value"],
+      ['<a href="agent/tokens.json"><code>agent/tokens.json</code></a>', "Every --ns- token with its dark and light value and its tier. Use role tokens first. The evaluator rejects primitives"],
       ["<code>tools/agent-check.mjs</code>", "The evaluator. Rejects markup an agent built when it has unknown ns- classes, raw colors, unknown or primitive tokens, unnamed icon buttons"],
     ])}${h2("Quick start")}<ol>
 <li><strong>Find the page.</strong> Pick the closest page template in the Patterns and Floorplans sections.</li>

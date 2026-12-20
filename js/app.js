@@ -38,7 +38,8 @@
     const find = (n) => NS.NAV.find((x) => x.group === n);
     const fp = find("Floorplans"), dl = find("Dashboard layouts");
     if (fp && dl) { fp.items[0][1] = "Floorplans"; dl.items[0][1] = "Dashboards"; fp.items.push(...dl.items); NS.NAV.splice(NS.NAV.indexOf(dl), 1); }
-    const label = { Foundations: "1. Tokens", Components: "2. Base components", Patterns: "3. Patterns", "Graphics framework": "4. Sections", Floorplans: "5. Layouts" };
+    const label = { Foundations: "1. Tokens", Components: "2. Base components", Patterns: "3. Patterns", "Graphics framework": "4. Sections", Floorplans: "5. Layouts", Community: "Governance" };
+    const co = find("Community"); if (co) co.items.sort((x, y) => (y[0] === "community/governance") - (x[0] === "community/governance"));
     NS.NAV.forEach((x) => (x.label = label[x.group] || x.group));
   })();
   const FLAT = NS.NAV.flatMap((g) => g.items.map(([path, label, tag]) => ({ path, label, tag, group: g.group, glabel: g.label })));
