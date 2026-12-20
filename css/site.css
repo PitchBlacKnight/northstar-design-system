@@ -119,6 +119,8 @@ a:hover > .ns-logo--live .ns-logo__glint, a:focus-visible > .ns-logo--live .ns-l
 /* ---------- Prose ---------- */
 .prose h2 { font: 700 26px/34px var(--ns-font-sans); margin: var(--ns-space-11) 0 var(--ns-space-5); letter-spacing: -.2px; }
 .prose h2:first-child { margin-top: 0; }
+/* With a brand on, section headings join the page title in the brand display face (weight 800, the only weight a pack loads). NorthStar itself is unchanged. */
+:root[data-brand] .prose h2 { font-family: var(--ns-font-display); font-weight: 800; }
 .prose h3 { font: 700 var(--ns-type-h6-size)/var(--ns-type-h6-line) var(--ns-font-sans); margin: var(--ns-space-9) 0 var(--ns-space-4); }
 .prose h4 { font: 700 var(--ns-type-body1-size)/var(--ns-type-body1-line) var(--ns-font-sans); margin: var(--ns-space-7) 0 var(--ns-space-3); }
 .prose p, .prose li { color: var(--ns-text-secondary); max-width: 760px; }
