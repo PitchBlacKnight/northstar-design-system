@@ -41,7 +41,7 @@
       ['<a href="agent/northstar.md"><code>agent/northstar.md</code></a>', "The rules on this page, every floorplan and pattern, the semantic tokens, and every component with its classes, markup, use and avoid rules, keyboard and accessibility notes"],
       ['<a href="agent/components.json"><code>agent/components.json</code></a>', "The component catalog as JSON: classes, variants with markup, tokens, props"],
       ['<a href="agent/tokens.json"><code>agent/tokens.json</code></a>', "Every --ns- token with its dark and light value"],
-      ["<code>tools/agent-check.mjs</code>", "Checks markup an agent built: unknown ns- classes, raw colors, unknown or primitive tokens, unnamed icon buttons"],
+      ["<code>tools/agent-check.mjs</code>", "The evaluator. Rejects markup an agent built when it has unknown ns- classes, raw colors, unknown or primitive tokens, unnamed icon buttons"],
     ])}${h2("Quick start")}<ol>
 <li><strong>Find the page.</strong> Pick the closest page template in the Patterns and Floorplans sections.</li>
 <li><strong>Fill it with components.</strong> Use the component pages for markup, states and rules.</li>
