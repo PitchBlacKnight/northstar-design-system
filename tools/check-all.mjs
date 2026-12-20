@@ -6,7 +6,9 @@
      node tools/check-all.mjs fit behavior a11y    a subset
 
    Exit 1 if any check fails. A check that cannot run (no Chrome, no network) is reported, not failed.
-   Also warns, without failing, when the Figma token in .env has expired. */
+   Also warns, without failing, when the Figma token in .env has expired, or when the Figma file was
+   edited after its variables were last read into tokens/figma-variables.json. The pre-push hook sets
+   NS_PUSH=1: known sync gaps are then listed by the online check but do not stop the push. */
 import { spawn } from "node:child_process";
 import { readFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -27,7 +29,7 @@ const CHECKS = {
   charts: ["Chart check (values vs drawing)", "tools/chart-check.mjs"],
   behaviorScript: ["Behavior script (js/ns-behavior.js)", "tools/behavior-script-check.mjs"],
   templates: ["Agent templates (agent-check)", "tools/agent-check.mjs", "agent/templates/analytical-list.html", "agent/templates/object-detail.html", "agent/templates/settings-form.html", "agent/templates/dashboard.html", "agent/templates/sign-in.html", "agent/templates/empty-state.html", "agent/templates/loading-state.html", "agent/templates/error-state.html"],
-  figma: ["Figma drift (online)", "tools/figma-sync-check.mjs", "--strict"],
+  figma: ["Figma drift (online)", "tools/figma-sync-check.mjs", ...(process.env.NS_PUSH ? [] : ["--strict"])],
 };
 const picked = process.argv.slice(2).filter((a) => CHECKS[a]);
 const names = picked.length ? picked : Object.keys(CHECKS);
@@ -39,6 +41,9 @@ const tokenWarning = async () => {
   try {
     const r = await fetch("https://api.figma.com/v1/files/VZxmDNQiosTN6gqnvEQ65Z?depth=1", { headers: { "X-Figma-Token": t }, signal: AbortSignal.timeout(5000) });
     if (r.status === 403 || r.status === 401) return "The Figma token in .env has expired or is invalid. Replace it: sh tools/set-figma-token.sh (in a real terminal).";
+    const snap = JSON.parse(readFileSync(join(ROOT, "tokens/figma-variables.json"), "utf8")).figmaLastModified;
+    const live = r.ok && (await r.json()).lastModified;
+    if (snap && live && Date.parse(live) > Date.parse(snap)) return `The Figma file was edited ${live}, after its variables were last read (${snap}). Token drift is checked against the older copy: run tools/figma-variables-dump.js through the Figma MCP and set "figmaLastModified".`;
   } catch { /* offline: say nothing */ }
   return null;
 };

@@ -86,9 +86,11 @@ The docs render with JavaScript, so an agent that fetches a route gets an empty 
 
 **Counts check.** `node tools/counts-check.mjs` counts the real tokens, components, patterns, dashboards and spec tabs, then fails on any typed number that disagrees: the share description, the agent export, and the case study page when the portfolio folder is on this machine.
 
-**All checks.** `node tools/check-all.mjs` runs everything above in parallel (about 40 seconds) and warns if the Figma token has expired. Run it before publishing. The pre-commit hook runs the same runner with only the checks the staged files touch.
+**All checks.** `node tools/check-all.mjs` runs everything above in parallel (about 40 seconds) and warns if the Figma token has expired. Run it before publishing. The pre-commit hook runs the same runner with token drift plus only the checks the staged files touch.
 
-Links run both ways: every component in `js/components.js` has a `figma` node ID, and every component in the NORTHSTAR DS Figma file (VZxmDNQiosTN6gqnvEQ65Z) has a documentation link to its page here. Nothing updates automatically, so check for drift by hand:
+**On every push.** `tools/hooks/pre-push` compares tokens, components and links with Figma and stops the push on drift (about 5 seconds). Figma variables are compared with the copy in `tokens/figma-variables.json`, because reading variables over REST needs an Enterprise plan. The runner warns when the Figma file was edited after that copy was read; refresh it with `tools/figma-variables-dump.js`.
+
+Links run both ways: every component in `js/components.js` has a `figma` node ID, and every component in the NORTHSTAR DS Figma file (VZxmDNQiosTN6gqnvEQ65Z) has a documentation link to its page here. Nothing updates automatically. The pre-push hook checks for drift on every push; to check by hand:
 
 ```bash
 node tools/figma-sync-check.mjs

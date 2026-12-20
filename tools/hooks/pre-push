@@ -1,0 +1,11 @@
+#!/bin/sh
+# NorthStar pre-push: every push compares the tokens and components in code with Figma, and stops on drift.
+#   drift       css/tokens.css and css/brands.css against the Figma variables (tokens/figma-variables.json)
+#   components  shipped CSS against the Figma component snapshot
+#   figma       links and spec frames against the live Figma file (skipped, and said so, when offline)
+# The variables come from a saved copy because Figma's REST variables API needs an Enterprise plan. The
+# runner warns when the Figma file was edited after that copy was read.
+# Enable once per clone: git config core.hooksPath tools/hooks
+cd "$(git rev-parse --show-toplevel)" || exit 1
+NS_PUSH=1 node tools/check-all.mjs drift components figma || { echo "Push blocked: code and Figma have drifted. Fix the failures above."; exit 1; }
+exit 0

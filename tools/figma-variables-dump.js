@@ -1,6 +1,6 @@
 /* Paste into the Figma MCP use_figma tool (read-only) on file VZxmDNQiosTN6gqnvEQ65Z. It returns every
    local COLOR and FLOAT variable resolved per mode. Save the returned JSON over tokens/figma-variables.json
-   (add "captured": "YYYY-MM-DD"), then run node tools/token-drift.mjs. Figma's REST variables API needs an
+   (add "captured": "YYYY-MM-DD" and "figmaLastModified", the file's lastModified time), then run node tools/token-drift.mjs. Figma's REST variables API needs an
    Enterprise plan, which is why this goes through the MCP. */
 const cols = await figma.variables.getLocalVariableCollectionsAsync();
 const byId = {};

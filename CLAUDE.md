@@ -19,7 +19,7 @@ NorthStar is a design system for dense, data-heavy enterprise consoles. This rep
 ## How work flows
 
 - **Code first.** Change the site, preview with `python3 -m http.server 8910`, and sync to Figma later in a batch, only when asked.
-- **Checks.** `node tools/check-all.mjs` before any publish. The pre-commit hook runs the checks the staged files touch.
+- **Checks.** `node tools/check-all.mjs` before any publish. The pre-commit hook runs token drift and the checks the staged files touch. The pre-push hook compares tokens, components and links with Figma on every push and stops on drift.
 - **Branches.** Publish from `main`. `northstar-product` is old; do not cut work from it.
 - **Publishing** (rsync to the live site folder and deploy) follows the README. It happens only when asked.
 
