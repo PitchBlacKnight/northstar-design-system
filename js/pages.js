@@ -222,20 +222,22 @@ ${h2("Brand themes")}<p>Swap primitives to rebrand. Semantic roles and component
   });
 
   P("foundations/tokens", {
-    title: "Token reference", lede: "Every NorthStar design token as a CSS custom property. Filter, click to copy, and see live values for the current theme.",
-    body: () => `<div class="ns" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px"><div class="ns-search" style="flex:1;min-width:240px">${NS.icon.search}<input class="ns-input" id="tok-filter" type="search" placeholder="Filter tokens, e.g. status, space, radius" aria-label="Filter tokens"/></div><div class="seg" id="tok-cat">${["All", "Color", "Space", "Type", "Radius", "Motion", "Elevation", "Layout"].map((c, i) => `<button data-c="${c}" aria-pressed="${i === 0}">${c}</button>`).join("")}</div></div><p id="tok-count" style="color:var(--ns-text-tertiary);font-size:13px"></p><div id="tok-table"></div>`,
+    title: "Token reference", lede: "Start with the 20 roles. They cover surfaces, text, lines, action and status, and they are the only color tokens a product screen should need. Everything else sits one tab away.",
+    body: () => `<div class="ns" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px"><div class="ns-search" style="flex:1;min-width:240px">${NS.icon.search}<input class="ns-input" id="tok-filter" type="search" placeholder="Filter tokens, e.g. status, space, radius" aria-label="Filter tokens"/></div><div class="seg" id="tok-cat" role="group" aria-label="Token tier">${NS.TOKEN_TIERS.map(([k, l], i) => `<button data-c="${k}" aria-pressed="${i === 0}">${l}</button>`).join("")}<button data-c="all" aria-pressed="false">All</button></div></div><p id="tok-count" class="tok-note"></p><div id="tok-table"></div>`,
     init: () => {
       const all = NS.allTokens();
-      let cat = "All";
-      const catOf = (n) => /space/.test(n) ? "Space" : /type|font/.test(n) ? "Type" : /radius/.test(n) ? "Radius" : /duration|easing/.test(n) ? "Motion" : /elevation/.test(n) ? "Elevation" : /breakpoint|content|grid|density/.test(n) ? "Layout" : "Color";
+      let tier = "role";
+      const label = Object.fromEntries(NS.TOKEN_TIERS.map(([k, l]) => [k, l]));
+      const note = Object.fromEntries(NS.TOKEN_TIERS.map(([k, , n]) => [k, n]));
       const draw = () => {
         const q = document.getElementById("tok-filter").value.toLowerCase();
-        const list = all.filter((t) => (cat === "All" || catOf(t) === cat) && t.includes(q));
-        document.getElementById("tok-count").textContent = `${list.length} of ${all.length} tokens`;
-        document.getElementById("tok-table").innerHTML = `<div class="dtable-wrap"><table class="dtable"><thead><tr><th>Token</th><th>Value</th><th>Category</th></tr></thead><tbody>${list.map((t) => { const v = NS.tokenValue(t); const col = catOf(t) === "Color" && !/gradient/.test(t); return `<tr class="tok-row" data-copy="var(${t})"><td><code>${t}</code></td><td>${col ? `<span class="chip" style="background:var(${t})"></span>` : ""}<code>${NS.esc(v)}</code></td><td>${catOf(t)}</td></tr>`; }).join("")}</tbody></table></div>`;
+        /* a search looks through every tier, so nothing is hidden from someone who knows the name */
+        const list = all.filter((t) => (q ? true : tier === "all" || NS.tokenTier(t) === tier) && t.includes(q));
+        document.getElementById("tok-count").textContent = q ? `${list.length} of ${all.length} tokens match, across every tier.` : tier === "all" ? `All ${all.length} tokens.` : `${list.length} of ${all.length} tokens. ${note[tier]}`;
+        document.getElementById("tok-table").innerHTML = `<div class="dtable-wrap"><table class="dtable"><thead><tr><th>Token</th><th>Value</th><th>Tier</th></tr></thead><tbody>${list.map((t) => { const v = NS.tokenValue(t); const col = /^(#|rgb|hsl|oklch|color-mix)/.test(v.trim()); return `<tr class="tok-row" data-copy="var(${t})"><td><code>${t}</code></td><td>${col ? `<span class="chip" style="background:var(${t})"></span>` : ""}<code>${NS.esc(v)}</code></td><td>${label[NS.tokenTier(t)]}</td></tr>`; }).join("")}</tbody></table></div>`;
       };
       document.getElementById("tok-filter").addEventListener("input", draw);
-      document.querySelectorAll("#tok-cat button").forEach((b) => b.addEventListener("click", () => { cat = b.dataset.c; document.querySelectorAll("#tok-cat button").forEach((x) => x.setAttribute("aria-pressed", x === b)); draw(); }));
+      document.querySelectorAll("#tok-cat button").forEach((b) => b.addEventListener("click", () => { tier = b.dataset.c; document.querySelectorAll("#tok-cat button").forEach((x) => x.setAttribute("aria-pressed", x === b)); draw(); }));
       draw();
     },
   });
@@ -440,6 +442,21 @@ ${h2("When to use")}<ul><li>Conversion or routing between two to four stages.</l
   P("community/contributing", { title: "Contributing", lede: "NorthStar grows through contributions from product teams. Here is how an idea becomes a component.", body: () => `${h2("Process")}<ol class="ns-steps" style="margin-bottom:32px"><li class="is-done"><b>Propose</b>Open an issue with the problem</li><li class="is-done"><b>Review</b>Weekly design system triage</li><li class="is-current"><b>Build</b>Figma + code together</li><li><b>Test</b>A11y and visual regression</li><li><b>Ship</b>Release notes</li></ol>${h2("Definition of done")}<ul><li>Figma component with variants bound to variables.</li><li>React and HTML/CSS implementations reading only tokens.</li><li>Docs page: Usage, Style, Code, Accessibility tabs.</li><li>Keyboard map and screen reader test notes.</li><li>Dark and light screenshots in the pull request.</li></ul>` });
   P("community/governance", { title: "Governance", lede: "Who decides, how changes are versioned, and how breaking changes are handled.", body: () => `${h2("Versioning")}${table(["Change", "Version", "Notice"], [["Bug fix, docs", "Patch", "Release notes"], ["New component or token", "Minor", "Release notes + changelog"], ["Rename or removal", "Major", "One minor release of deprecation first"]])}${h2("Roles")}${table(["Role", "Responsibility"], [["Core team", "Roadmap, review, releases"], ["Contributors", "Proposals and pull requests"], ["Security board", "Reviews components that handle credentials or PII"]])}` });
   P("community/support", { title: "Support", lede: "Get help, report a bug, or request a component.", body: () => cards([{ title: "Slack", color: "teal", body: "#northstar-design-system for quick questions.", href: "#/community/support", go: "Join" }, { title: "GitHub issues", color: "purple", body: "Bugs and feature requests with a template.", href: "#/community/contributing", go: "Open issue" }, { title: "Office hours", color: "blue", body: "Thursdays 11:00 CT. Bring a screen, get a review.", href: "#/community/support", go: "Book" }]) });
+
+  /* Token tiers. Roles are the short list people pick from; everything else is a state, a scale, a chart
+     value, a component-level value, an experimental set or a primitive. Names and values do not change. */
+  NS.TOKEN_ROLES = ["background-primary", "background-secondary", "background-surface", "background-elevated", "background-selected", "text-primary", "text-secondary", "text-tertiary", "text-disabled", "text-on-color", "text-accent", "border-subtle", "border-default", "border-strong", "interactive-primary", "focus-ring", "status-success", "status-warning", "status-error", "status-info"];
+  NS.TOKEN_TIERS = [["role", "Roles", "The short list. Pick from these first."], ["state", "States", "Hover, active, selected and tinted versions of a role."], ["scale", "Scales", "Space, type, radius, motion, elevation and layout steps."], ["chart", "Chart", "Series colors and chart parts."], ["component", "Component", "Values owned by one component family."], ["experimental", "Experimental", "The layering set. Not finished."], ["primitive", "Primitives", "Raw values under the roles. Do not use them in a product."]];
+  NS.tokenTier = function (name) {
+    const n = name.replace(/^--ns-/, "");
+    if (NS.TOKEN_ROLES.includes(n)) return "role";
+    if (/^(layer|field-0|field-hover|border-subtle-0|border-strong-0)/.test(n)) return "experimental";
+    if (/^(background|text|border|interactive|focus|status)-/.test(n)) return "state";
+    if (/^(viz|chart)-/.test(n)) return "chart";
+    if (/^(widget|density|gradient)-|^(logo-star|field-bg)$/.test(n)) return "component";
+    if (/^(space|type|font|radius|duration|easing|opacity|z|breakpoint|elevation|grid|content)-/.test(n)) return "scale";
+    return "primitive";
+  };
 
   NS.allTokens = function () {
     const out = new Set();

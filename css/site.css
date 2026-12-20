@@ -737,3 +737,6 @@ body:not(.is-home) .shell::before { content: ""; position: absolute; top: 0; bot
   .wstage { -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
   .wstage .ns-w { width: var(--_w); max-width: none; flex: none; }
 }
+
+/* Token reference: the line under the tier switch reads at body size */
+.tok-note { color: var(--ns-text-secondary); font-size: var(--ns-type-body2-size); margin: 0 0 var(--ns-space-5); }
