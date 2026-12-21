@@ -576,11 +576,11 @@ body:not(.is-home) .hero-rays { opacity: .5; height: min(620px, 80vh); }
 .hm-sw i { width: 28px; height: 28px; border-radius: 7px; border: 1px solid var(--ns-border-subtle); transform: scale(.4); opacity: 0; transition: transform .5s var(--hm-ease), opacity .5s; transition-delay: calc(var(--i) * 70ms + .2s); }
 .hm-tile.is-in .hm-sw i { transform: none; opacity: 1; }
 .hm-tile:hover .hm-sw i { transform: translateY(-3px); transition-delay: calc(var(--i) * 40ms); }
-.hm-bars { display: flex; align-items: flex-end; gap: 6px; height: 64px; margin-top: auto; padding-top: var(--ns-space-5); }
-.hm-bars i { flex: 1; height: var(--h); border-radius: var(--ns-radius-full); background: linear-gradient(var(--ns-teal-500), var(--ns-blue-500)); transform-origin: bottom; transform: scaleY(0); transition: transform .7s var(--hm-ease); transition-delay: calc(var(--i) * 80ms + .2s); }
-.hm-tile.is-in .hm-bars i { transform: scaleY(1); }
-.hm-tile:hover .hm-bars i { animation: hm-bar 1.2s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -0.2s); }
-@keyframes hm-bar { to { transform: scaleY(.6); } }
+.hm-bars { display: flex; align-items: flex-end; gap: 6px; height: 64px; margin-top: auto; padding-top: var(--ns-space-5); border-bottom: 1px solid var(--ns-border-subtle); }
+.hm-bars i { width: 28px; height: var(--h); border-radius: var(--ns-radius-xs) var(--ns-radius-xs) 0 0; background: var(--ns-chart-series-1); clip-path: inset(100% 0 0 0); transition: clip-path .7s var(--hm-ease), opacity .3s; transition-delay: calc(var(--i) * 80ms + .2s); } /* clip, not scaleY, so the corners never stretch */
+.hm-tile.is-in .hm-bars i { clip-path: inset(0); }
+.hm-tile:hover .hm-bars i { opacity: .55; transition-delay: 0s; }
+.hm-tile:hover .hm-bars i:last-child { opacity: 1; }
 .hm-tile--live { justify-content: center; padding-right: 140px; background: linear-gradient(120deg, color-mix(in srgb, var(--ns-blue-500) 32%, var(--ns-background-surface)), color-mix(in srgb, var(--ns-purple-500) 28%, var(--ns-background-surface)), color-mix(in srgb, var(--ns-blue-500) 32%, var(--ns-background-surface))); background-size: 220% 100%; animation: hm-shift 8s ease-in-out infinite alternate; border-color: color-mix(in srgb, var(--ns-blue-500) 45%, transparent); }
 @keyframes hm-shift { to { background-position: 100% 0; } }
 .hm-tile--live h3 { font-size: 20px; }
@@ -619,7 +619,7 @@ body:not(.is-home) .hero-rays { opacity: .5; height: min(620px, 80vh); }
   .fi [data-a], .rcard, .rcard::before, .rcard::after, .rcard__icon { animation: none !important; transition: none !important; }
   .hm-in, [data-reveal], .hm-role, .hm-tile, .hm-tile--live, .hm-tog, .hm-tog::after, .hm-tabs i, .hm-slide i, .hm-new::before, .hm-caret, .hm-bars i, .hm-sw i { animation: none !important; transition: none !important; }
   [data-reveal], .hm-sw i { opacity: 1; transform: none; }
-  .hm-bars i { transform: none; }
+  .hm-bars i { clip-path: none; }
 }
 .hm-hero h1.hero__brand { font: 400 clamp(40px, 6vw, 72px)/1.04 var(--ns-font-sans); letter-spacing: 1px; max-width: none; }
 .hm-hero h1.hero__brand b { font-weight: 800; }
